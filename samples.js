@@ -512,7 +512,18 @@
     root.append(tag("p", "pbs-intro", "在网页中复跑正常发布，或查看候选版在切流后自动回到旧版本。"), actions);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops };
+  function inspection(root) {
+    const demo = projects.inspection.mainURL;
+    const offline = tag("a", "button primary", "离线巡检演练 ↗");
+    offline.href = demo;
+    const conflict = tag("a", "button", "两端版本冲突 ↗");
+    conflict.href = demo + "&scenario=conflict";
+    const actions = tag("div", "linkrow");
+    actions.append(offline, conflict);
+    root.append(tag("p", "pbs-intro", "先断网录入一项结果，再联网补传。也可以直接进入预置冲突，对照两边的版本。"), actions);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

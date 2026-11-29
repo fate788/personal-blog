@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    inspection: {
+      category:"原生 Android · 现场作业",audience:"仓储巡检员、现场主管和 Android 开发人员",
+      summary:"在仓储现场逐项录入巡检，断网时保存在设备上。恢复连接后补传，两台设备改同一条记录时保留双方结果供确认。",
+      images:["原生 Android · 巡检任务","原生 Android · 双端冲突"],
+      process:[["离线录入","选择巡检点并保存检查结果。异常时补充读数或现场情况。"],["重开后联网补传","从本机读取同一份记录。联网可立即同步，也能由 Android 系统调度。"],["查看双端结果","另一台设备先同步时，查看两边的状态与备注，明确选择采用哪份。"]],
+      testTitle:"断网、重开与双端修改",result:"2",unit:"个安装包",resultLabel:"两个独立 Android 客户端共用一个同步服务",
+      resultText:"Android 15 模拟器实测飞行模式录入、强制结束后恢复、后台复联补传。设备 B 提交到版本 2，设备 A 确认冲突后提交到版本 3。"
+    },
     releaseops: {
       category:"发布工程与 SRE",audience:"运维开发、发布工程和测试人员",
       summary:"在隔离环境中完成候选版启动、就绪探测、流量切换和报价验收。切流后发生业务异常时，自动切回保留的旧版本。",
@@ -264,6 +272,8 @@
     if (id === "access") links.push([p.mainURL, "下载离线演练 HTML", "浏览器直接打开", "企业临时权限工作台.html"]);
     if (id === "funnel") links.push([p.mainURL, "下载离线演练 HTML", "浏览器直接打开", "产品转化分析台.html"]);
     if (id === "releaseops") links.push([source(id)+"#file=docs%2Fverified-docker.json", "查看容器验收记录", "真实 HTTP 结果与回退用时"]);
+    if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
+    if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
     return `<section class="pd-resources" aria-labelledby="pd-resource-title">
       <h2 id="pd-resource-title">文章与项目文件</h2>
       <ul>${links.map(([url, label, hint, download]) => `<li><a href="${url}"${typeof download === "string" ? ` download="${download}"` : download ? " download" : ""}>
@@ -280,6 +290,7 @@
   }
 
   function productAction(id, p) {
+    if (id === "inspection") return `<a class="pd-product" href="downloads/inspection.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">浏览器演练<span aria-hidden="true">↗</span></a>`;
     if (id === "releaseops") return `<a class="pd-product" href="${p.mainURL}">打开演练台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;scenario=regression">直达发布后异常<span aria-hidden="true">↗</span></a>`;
     if (p.arcade) return `<a class="pd-product" href="${p.mainURL}">开始试玩<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;${p.arcade.parameter}=2">${p.arcade.advanced}<span aria-hidden="true">↗</span></a>`;
     if (id === "coldchain") return `<a class="pd-product" href="${p.mainURL}">打开运输追溯<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;trip=cc-1026">查看断报车次<span aria-hidden="true">↗</span></a>`;
@@ -318,7 +329,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>

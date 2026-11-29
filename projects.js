@@ -17,6 +17,16 @@ industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 const projects = {
+  inspection:{
+    name:"巡检随行",version:"v1.0",sector:["logistics"],roles:["mobile","backend","qa"],stack:"原生 Android / Java / SQLite / JobScheduler / Node.js",
+    run:"inspection-run.zip",mainURL:"demos/inspection/index.html?v=1.0",extras:[],
+    pitch:"仓储巡检员可断网录入，重开应用仍能查看。联网后补传，两台设备改到同一条时提示比较并处理冲突。",
+    evidence:"本机录入、持久队列和独立 SQLite 同步服务。按补传编号重试时不重复录入，版本冲突需人工确认。",
+    features:[["原生离线录入","本机可完成正常或异常录入，任务 SQLite 与待补传记录在同一事务保存。"],["联网补传","支持手动同步和系统调度，服务端对重复提交去重。"],["双端冲突","保留现场备注和服务端版本。用户确认后可采用服务端值或重新提交本机值。"]],
+    proof:{mobile:"用设备数据库持久保存任务和补传队列，通过模拟器复跑断网、应用重启和联网恢复。",backend:"独立 API 以设备和补传编号去重，以记录版本识别并发修改。",qa:"固定合成点位复跑离线保存、重复请求、两个客户端改同一任务以及恢复后的版本一致性。"},
+    note:"怎样在断网录入后保住现场结果？",teaser:"让 SQLite 同时写入任务和待补传项，结合服务器的幂等与版本校验处理双端冲突。",
+    parts:[["本机是录入现场","无网络访问任务和保存备注，重启时从设备 SQLite 读回。"],["重试保留补传编号","同一操作在不确定响应时能再次发送，服务端应用一次。"],["冲突保留两份结果","另一设备先保存时在同步页对照本机与服务端，确认后再继续。"]]
+  },
   releaseops:{
     name:"发布与回滚演练台",version:"v1.0",sector:["platform"],roles:["sre","qa","backend"],stack:"Node.js / HTTP / Docker / 双槽发布",
     run:"releaseops-run.zip",mainURL:"demos/releaseops/index.html?v=1.0",extras:[],

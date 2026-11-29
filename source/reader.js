@@ -2,7 +2,7 @@
 
 const model = JSON.parse(document.getElementById("source-data").textContent);
 const byPath = new Map(model.files.map(file => [file.path, file]));
-const groupOrder = ["游戏与关卡","后端","前端","数据与样例","验收测试","配置与启动","项目说明","第三方许可"];
+const groupOrder = ["移动端","游戏与关卡","后端","前端","数据与样例","验收测试","配置与启动","项目说明","第三方许可"];
 const id = name => document.getElementById(name);
 const repositoryLink = id("github-repository");
 repositoryLink.href = window.blogGitHub.repositories[repositoryLink.dataset.project];

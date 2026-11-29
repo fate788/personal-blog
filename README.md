@@ -13,6 +13,7 @@
 | 无障碍走查工作台 | [复核图书馆预约流程](https://fate788.github.io/personal-blog/demos/a11y/index.html?v=1.0)，自动定位问题、切换修复版本并记录键盘复核 | [accessibility-review](https://github.com/fate788/accessibility-review) |
 | 灰度发布决策台 | [回放两组发布指标](https://fate788.github.io/personal-blog/demos/canary/index.html?v=1.0)，定位放量、观察与回滚建议的窗口证据 | [canary-decision](https://github.com/fate788/canary-decision) |
 | 工单分派助手 | [复核和改派混合意图工单](https://fate788.github.io/personal-blog/demos/routing/index.html?v=1.0)，对照规则与候选分类的离线评测 | [ticket-routing](https://github.com/fate788/ticket-routing) |
+| 巡检随行 | [安装 APK 或体验离线巡检](https://fate788.github.io/personal-blog/projects/inspection/index.html)，本机录入、联网补传和版本冲突 | [android-field-inspection](https://github.com/fate788/android-field-inspection) |
 | 发布与回滚演练台 | [复跑发布与回退](https://fate788.github.io/personal-blog/demos/releaseops/index.html?v=1.0)，真实本机服务切换、失败复验及证据 | [release-recovery-lab](https://github.com/fate788/release-recovery-lab) |
 | 夜行弯道 | [试玩雨夜街机竞速](https://fate788.github.io/personal-blog/demos/nightbend/index.html?v=1.0)，转向、漂移与单圈计时 | [night-bend](https://github.com/fate788/night-bend) |
 | 橘子小摊 | [试玩限时烹饪](https://fate788.github.io/personal-blog/demos/orangestall/index.html?v=1.0)，双锅火候、耐心和订单 | [orange-stall](https://github.com/fate788/orange-stall) |
