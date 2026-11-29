@@ -523,7 +523,13 @@
     root.append(tag("p", "pbs-intro", "先断网录入一项结果，再联网补传。也可以直接进入预置冲突，对照两边的版本。"), actions);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection };
+  function fresh(root) {
+    const open = tag("a", "button primary", "管理我的食材 ↗");
+    open.href = projects.fresh.mainURL;
+    root.append(tag("p", "pbs-intro", "可以先加入示例，再尝试筛选临期食材，或在购物清单勾掉一项。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

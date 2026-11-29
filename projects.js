@@ -16,7 +16,18 @@ industryNames.collaboration = "研发协作";
 industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
+industryNames.lifestyle = "生活与家庭";
 const projects = {
+  fresh:{
+    name:"鲜期",version:"v1.0",sector:["lifestyle"],roles:["mobile","web"],stack:"原生 Android / Java / SQLite / AlarmManager",
+    run:"fresh-run.zip",mainURL:"demos/fresh/index.html?v=1.0",extras:[],
+    pitch:"记录食材和包装到期日，按冷藏、冷冻和常温整理。出门前列好购物清单，买到后随手勾选。",
+    evidence:"原生应用无网络请求，食材与购物清单保存在设备 SQLite。可选择开启静默到期提醒。",
+    features:[["食材管理","保存名称、数量、区域和日期，快速查找已过期或两天内到期的食材。"],["购物清单","添加、勾选和删除。再次加入已购项目会恢复待买状态。"],["可选提醒","用 Android 系统安排非精确提醒，回查当前清单后才发送静默通知。"]],
+    proof:{mobile:"使用原生 Android 控件、设备数据库和 AlarmManager，覆盖应用重开和系统通知。",web:"公开体验支持食材录入、日期筛选、撤销及购物勾选，数据保存在当前浏览器。"},
+    note:"手机重开以后，食材清单和提醒怎么接着用？",teaser:"从本机 SQLite 读取食材和购物状态，按设备当前日期重新计算临期。",
+    parts:[["按日计算临期","保留用户输入的包装日期。界面以当地日期显示已过期、今天、明天和剩余天数。"],["按区域找食材","冷藏、冷冻和常温可单独筛选。用完后退出提醒范围。"],["提醒和清单分离","Android 负责调度，收到事件时才读取当天需要提醒的食材。"]]
+  },
   inspection:{
     name:"巡检随行",version:"v1.0",sector:["logistics"],roles:["mobile","backend","qa"],stack:"原生 Android / Java / SQLite / JobScheduler / Node.js",
     run:"inspection-run.zip",mainURL:"demos/inspection/index.html?v=1.0",extras:[],

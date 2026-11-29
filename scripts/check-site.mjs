@@ -5,13 +5,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const site = fileURLToPath(new URL("../", import.meta.url));
-const projects = ["campus", "ledger", "incident", "clinic", "manual", "review", "access", "funnel", "inventory", "searchlab", "apiregression", "coldchain", "logprivacy", "roster", "lineage", "a11y", "canary", "routing", "beacon", "tideline", "nightbend", "orangestall", "releaseops", "inspection"];
+const projects = ["campus", "ledger", "incident", "clinic", "manual", "review", "access", "funnel", "inventory", "searchlab", "apiregression", "coldchain", "logprivacy", "roster", "lineage", "a11y", "canary", "routing", "beacon", "tideline", "nightbend", "orangestall", "releaseops", "inspection", "fresh"];
 const inventoryDemo = "demos/inventory";
 const pages = [
   "index.html", "projects/inventory/index.html", "projects/searchlab/index.html", "projects/apiregression/index.html", "projects/coldchain/index.html", "projects/logprivacy/index.html", "projects/roster/index.html", "projects/lineage/index.html", "projects/a11y/index.html", "projects/canary/index.html", "projects/routing/index.html", "projects/beacon/index.html",
   ...projects.map(key => `source/${key}/index.html`), inventoryDemo + "/index.html", "demos/searchlab/index.html", "demos/apiregression/index.html", "demos/coldchain/index.html", "demos/logprivacy/index.html", "demos/roster/index.html", "demos/lineage/index.html", "demos/a11y/index.html", "demos/canary/index.html", "demos/routing/index.html", "demos/beacon/index.html",
   "projects/tideline/index.html", "demos/tideline/index.html",
-  ...["nightbend", "orangestall", "releaseops", "inspection"].flatMap(key => [`projects/${key}/index.html`, `demos/${key}/index.html`]),
+  ...["nightbend", "orangestall", "releaseops", "inspection", "fresh"].flatMap(key => [`projects/${key}/index.html`, `demos/${key}/index.html`]),
 ];
 assert(statSync(path.join(site, "demos/review/index.html")).isFile(), "Missing requirements review demo");
 assert(statSync(path.join(site, "demos/manual/index.html")).isFile(), "Missing support workspace demo");
@@ -60,9 +60,11 @@ for (const key of projects) {
     assert(statSync(path.join(site, "images", `${key}-${image}.webp`)).size > 0);
   }
 }
-const apk = readFileSync(path.join(site, "downloads/inspection.apk"));
-assert.equal(apk.readUInt32LE(0), 0x04034b50, "Invalid Android APK archive");
-assert(apk.includes(Buffer.from("AndroidManifest.xml")) && apk.includes(Buffer.from("classes.dex")));
+for (const key of ["inspection", "fresh"]) {
+  const apk = readFileSync(path.join(site, "downloads", `${key}.apk`));
+  assert.equal(apk.readUInt32LE(0), 0x04034b50, `Invalid Android APK archive for ${key}`);
+  assert(apk.includes(Buffer.from("AndroidManifest.xml")) && apk.includes(Buffer.from("classes.dex")));
+}
 const scripts = readdirSync(site).filter(file => file.endsWith(".js")).concat("source/reader.js", inventoryDemo + "/sw.js");
 for (const script of scripts) {
   execFileSync(process.execPath, ["--check", path.join(site, script)], { stdio: "inherit" });
