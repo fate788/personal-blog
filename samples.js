@@ -541,7 +541,13 @@
     root.append(tag("p", "pbs-intro", "先在网页上体验赛道。运行包中的房间服务支持两个人进房同场跑。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge };
+  function refund(root) {
+    const open = tag("a", "button primary", "查看 79 元退款 ↗");
+    open.href = projects.refund.mainURL;
+    root.append(tag("p", "pbs-intro", "填入退款样例并提交。发送成功通知后，再试试重发和补发迟到的处理中通知。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

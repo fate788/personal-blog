@@ -18,6 +18,16 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 const projects = {
+  refund:{
+    name:"订单部分退款",version:"v1.0",sector:["trade"],roles:["backend","qa","web"],stack:"Node.js / SQLite / HTTP / 测试回调",
+    run:"refund-run.zip",mainURL:"demos/refund/index.html",extras:[],
+    pitch:"客服按商品发起退款，渠道确认后入账。财务可核对退款申请、占用额度、成功金额和通知差异。",
+    evidence:"模拟订单实付 ¥304.00，退款 ¥79.00。申请重试和通知重发后只入账一次，迟到通知不改回处理中。",
+    features:[["按商品部分退款","按成交价和数量计算本次退款，处理中预留金额。"],["模拟支付结果","验证重复、乱序通知，以及退款失败释放额度。"],["退款核对","发现渠道和本地金额差额，可定位退款单和通知事件。"]],
+    proof:{backend:"以整分计价，SQLite 写事务内同时检查限额、建立申请和预留，服务重启后保留请求去重记录。",qa:"用有预期金额的样例复跑并发抢额度、重试、失败、迟到状态和通知差额。",web:"同一套业务规则支持网页免登录演练，明细、回调和资金核对相互关联。"},
+    note:"重复通知来了，怎么做到退款只记一笔？",teaser:"区分申请编号和通知编号，用终态保护、事务、整数金额和逐笔核对解释每次变化。",
+    parts:[["额度占用与账务分开","建立退款单时预留可退金额，渠道成功后才写入退款账。模拟渠道明确失败后释放占用。"],["分两层处理重复","以请求号识别申请重试，以通知号识别渠道重发，终态后迟到的处理中通知保留在日志。"],["让差额定位到单据","本地账与模拟渠道成功通知分别记录。金额不一致时显示差额并留出对应退款单。"]]
+  },
   ridge:{
     name:"山脊竞速",version:"v1.0",sector:["gaming"],roles:["game","backend","web"],stack:"Canvas 2D / Node.js / WebSocket",
     run:"ridge-run.zip",mainURL:"demos/ridge/index.html",extras:[],
