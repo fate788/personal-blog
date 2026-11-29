@@ -13,6 +13,8 @@
 | 无障碍走查工作台 | [复核图书馆预约流程](https://fate788.github.io/personal-blog/demos/a11y/index.html?v=1.0)，自动定位问题、切换修复版本并记录键盘复核 | [accessibility-review](https://github.com/fate788/accessibility-review) |
 | 灰度发布决策台 | [回放两组发布指标](https://fate788.github.io/personal-blog/demos/canary/index.html?v=1.0)，定位放量、观察与回滚建议的窗口证据 | [canary-decision](https://github.com/fate788/canary-decision) |
 | 工单分派助手 | [复核和改派混合意图工单](https://fate788.github.io/personal-blog/demos/routing/index.html?v=1.0)，对照规则与候选分类的离线评测 | [ticket-routing](https://github.com/fate788/ticket-routing) |
+| 夜行弯道 | [试玩雨夜街机竞速](https://fate788.github.io/personal-blog/demos/nightbend/index.html?v=1.0)，转向、漂移与单圈计时 | [night-bend](https://github.com/fate788/night-bend) |
+| 橘子小摊 | [试玩限时烹饪](https://fate788.github.io/personal-blog/demos/orangestall/index.html?v=1.0)，双锅火候、耐心和订单 | [orange-stall](https://github.com/fate788/orange-stall) |
 | 回潮线 | [试玩原创横版动作游戏](https://fate788.github.io/personal-blog/demos/tideline/index.html?v=1.0)，钩索、冲刺和涨潮撤离 | [tideline-escape](https://github.com/fate788/tideline-escape) |
 | 星港信标 | [试玩原创星港解谜](https://fate788.github.io/personal-blog/demos/beacon/index.html?v=1.0)，旋转中继，点亮三关信标 | [starport-beacon](https://github.com/fate788/starport-beacon) |
 | 接口回归验收台 | [打开发布评审](https://fate788.github.io/personal-blog/demos/apiregression/index.html?v=1.1)，筛查阻断用例，对照两版响应证据并复跑修订版 | [api-regression-lab](https://github.com/fate788/api-regression-lab) |

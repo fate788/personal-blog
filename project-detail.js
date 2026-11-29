@@ -2,6 +2,22 @@
   "use strict";
 
   const cases = {
+    nightbend: {
+      category:"街机竞速",audience:"喜欢漂移和计时竞赛的玩家",
+      summary:"在两条雨夜赛道上挑战最快单圈。刹车配合转向漂移，攒到氮气后在出弯加速。",
+      images:["雨夜驾驶实屏","进阶赛道实屏"],
+      process:[["控制入弯速度","先在雨港外环熟悉油门、刹车和转向。"],["用漂移换氮气","刹车时配合转向，出弯后用攒下的氮气提速。"],["挑战单圈时间","按顺序经过检查点，完成一圈后对照本地最快纪录。"]],
+      testTitle:"封闭赛道计时赛",result:"2",unit:"条赛道",resultLabel:"从外环到连续弯道",
+      resultText:"验证车辆转向、漂移充能、加速、检查点顺序以及结算和纪录。"
+    },
+    orangestall: {
+      category:"限时烹饪",audience:"喜欢轻量经营和手速挑战的玩家",
+      summary:"同时照顾两口锅和排队的客人。按单备料、抓准火候翻面，在客人耐心耗尽前上菜。",
+      images:["烹饪和顾客实屏","繁忙班次实屏"],
+      process:[["看单备料","先确认客人点了什么，再把对应点心下到空锅。"],["同时盯两口锅","看提示翻面、装盘。客人少时可以先集中熟悉一口锅。"],["把菜交给对的人","给对应订单上菜，利用连击提高得分。到点结算后可挑战下一班。"]],
+      testTitle:"订单、火候和营业结算",result:"2",unit:"个班次",resultLabel:"客流和订单节奏不同",
+      resultText:"验证按单备料、多锅阶段计时、正确出餐、顾客等候和最后结算。"
+    },
     tideline: {
       category:"游戏客户端与玩法研发",audience:"横版动作游戏玩家",
       summary:"用钩索跨过旧港的断桥，冲破巡逻机。在低处被潮水淹没前，带着动力芯赶到撤离点。",
@@ -255,6 +271,7 @@
   }
 
   function productAction(id, p) {
+    if (p.arcade) return `<a class="pd-product" href="${p.mainURL}">开始试玩<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;${p.arcade.parameter}=2">${p.arcade.advanced}<span aria-hidden="true">↗</span></a>`;
     if (id === "coldchain") return `<a class="pd-product" href="${p.mainURL}">打开运输追溯<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;trip=cc-1026">查看断报车次<span aria-hidden="true">↗</span></a>`;
     if (id === "logprivacy") return `<a class="pd-product" href="${p.mainURL}">打开抽检台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=baseline">查看基线发现<span aria-hidden="true">↗</span></a>`;
     if (id === "roster") return `<a class="pd-product" href="${p.mainURL}">打开排班台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;case=absence">查看请假缺口<span aria-hidden="true">↗</span></a>`;
@@ -291,7 +308,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
@@ -301,7 +318,7 @@
       <div class="pd-explore">
         <section class="pd-sample" id="sample" aria-labelledby="pd-sample-heading"><h2 id="pd-sample-heading">交互样例</h2><div id="sample-slot"></div>${serviceLinks(p)}</section>
         <aside class="pd-evidence" aria-labelledby="pd-evidence-title">
-          <p class="pd-label">${["beacon","tideline"].includes(id)?"关卡验收":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
+          <p class="pd-label">${p.arcade||["beacon","tideline"].includes(id)?"游戏验证":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
           <div class="pd-measure"><strong>${record.result}</strong><span>${record.unit}</span></div>
           <p class="pd-measure-label">${record.resultLabel}</p><p class="pd-evidence-text">${record.resultText}</p>
         </aside>

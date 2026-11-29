@@ -105,6 +105,7 @@ main:focus {outline:none}
 .card-body>p {margin:8px 0 16px;color:#4f595f;font-size:14px;line-height:1.8}
 .card-meta {margin-top:auto;gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.55;color:#62676a}
 .card-meta span+span {border-left:1px solid #c7cbc9;padding-left:8px}
+.arcade-play {align-self:flex-start;margin-top:10px;font-weight:650}
 @media(hover:hover) {
   .card:hover {border-color:#91816a;box-shadow:0 4px 14px #242b3110}
   .card:hover .card-arrow {transform:translateX(3px)}

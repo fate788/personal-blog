@@ -3,6 +3,8 @@
 window.blogGitHub = {
   profile: "https://github.com/fate788",
   repositories: {
+    nightbend: "https://github.com/fate788/night-bend",
+    orangestall: "https://github.com/fate788/orange-stall",
     tideline: "https://github.com/fate788/tideline-escape",
     beacon: "https://github.com/fate788/starport-beacon",
     routing: "https://github.com/fate788/ticket-routing",

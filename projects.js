@@ -9,7 +9,7 @@ const groups = [
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
   {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
   {id:"security",name:"应用安全与隐私",roles:["security"],description:"从临时授权、访问审计和日志脱敏，看权限和数据如何得到保护。"},
-  {id:"game",name:"游戏开发",roles:["game"],description:"体验原创横版动作与解谜，查看关卡、输入、物理和动画实现。"}
+  {id:"game",name:"游戏开发",roles:["game"],description:"体验原创街机竞速、限时烹饪、横版动作和解谜。"}
 ];
 industryNames.support = "产品帮助中心";
 industryNames.collaboration = "研发协作";
@@ -17,6 +17,28 @@ industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 const projects = {
+  nightbend:{
+    name:"夜行弯道",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Canvas 2D / 车辆运动与赛道投影",
+    run:"nightbend-run.zip",mainURL:"demos/nightbend/index.html?v=1.0",extras:[],
+    arcade:{parameter:"track",first:"雨港外环",advanced:"高架发夹"},
+    pitch:"在雨夜赛道跑一圈。入弯前控制车速，用漂移攒氮气，在出弯时拉开速度。",
+    evidence:"两条封闭赛道支持单圈计时、本地最快纪录和触屏驾驶。",
+    features:[["俯视操控","手动给油、刹车和转向。配合打方向进入漂移。"],["漂移与氮气","连续漂移积攒氮气，出弯后释放以缩短时间。"],["单圈计时","依次通过检查点，每条赛道独立保存最快成绩。"]],
+    proof:{game:"从速度、方向与赛道几何计算车辆运动和圈程，用顺序检查点验证完赛。",web:"键盘和多点触屏驱动同一套车辆输入，比赛画面独立绘制。"},
+    note:"用赛道投影区分正常跑圈和穿越终点",teaser:"把赛车位置投影到封闭赛道，按顺序记录检查点，再处理完赛与本地纪录。",
+    parts:[["车辆运动","把油门、刹车、转向和漂移转成连续的速度与朝向更新。"],["赛道进度","沿赛道位置判断检查点，完整一圈后才写入成绩。"],["竞速反馈","状态栏展示氮气和计时，车灯、雨点和轮胎尾迹用来表现运动。"]]
+  },
+  orangestall:{
+    name:"橘子小摊",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / DOM 动画 / 计时状态机",
+    run:"orangestall-run.zip",mainURL:"demos/orangestall/index.html?v=1.0",extras:[],
+    arcade:{parameter:"shift",first:"清晨开摊",advanced:"午间高峰"},
+    pitch:"两口锅、三位等餐的客人。你得盯紧火候，及时翻面，再把做好的橙香点心端给对的人。",
+    evidence:"两个班次，双锅并行计时。订单耐心、出餐和营业结算均实际运行。",
+    features:[["双锅烹饪","根据订单备料，同时留意两口锅，等到合适火候再翻面出锅。"],["排队订单","顾客会等，也会离开。先做快没耐心的订单，连续出餐积累连击。"],["营业结算","下班查看出餐和得分，两个班次分别保留本地最佳成绩。"]],
+    proof:{game:"订单、锅内状态与营业计时解耦，按状态变化驱动蒸汽、翻面和顾客表情。",web:"按键交互适配鼠标和触屏。订单、火候和烹饪结果都可以在小屏读取。"},
+    note:"两口锅同时开火，订单和火候怎么同步？",teaser:"用独立的计时状态跟踪翻面、出锅和客人耐心，再按真正交付的结果计分。",
+    parts:[["顾客订单","为每张订单记录菜品和剩余耐心，并处理陆续到店和离开。"],["锅内状态","同时维护两口锅的烹饪阶段，判断能否翻面、装盘或已经焦糊。"],["营业结算","正确交付产生得分和连击，保存每个班次的最高纪录。"]]
+  },
   tideline:{
     name:"回潮线",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Canvas 2D / 固定时间步",
     run:"tideline-run.zip",mainURL:"demos/tideline/index.html?v=1.0",extras:[],

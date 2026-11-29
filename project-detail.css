@@ -20,6 +20,8 @@
 .pd-case.pd-routing { --pd-matte: #263650; --pd-glow: #6d829e; }
 .pd-case.pd-beacon { --pd-matte: #152932; --pd-glow: #5d838c; }
 .pd-case.pd-tideline { --pd-matte: #18282e; --pd-glow: #96764c; }
+.pd-case.pd-nightbend { --pd-matte: #141b35; --pd-glow: #6853a9; }
+.pd-case.pd-orangestall { --pd-matte: #3a251c; --pd-glow: #d38551; }
 .pd-case.pd-ledger { --pd-matte: #323b3c; --pd-glow: #5b6767; }
 .pd-case.pd-incident { --pd-matte: #2e343a; --pd-glow: #545f68; }
 .pd-case.pd-searchlab { --pd-accent: #6c5230; --pd-matte: #3e3431; --pd-glow: #756455; }

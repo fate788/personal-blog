@@ -507,6 +507,18 @@
     const root = tag("div", "pbs-sample");
     const mount = Object.hasOwn(samples, projectId) ? samples[projectId] : null;
     element.replaceChildren();
+    if (!mount && projects[projectId]?.arcade) {
+      const { mainURL, arcade } = projects[projectId];
+      const actions = tag("div", "linkrow");
+      const first = tag("a", "button primary", arcade.first + " ↗");
+      first.href = mainURL;
+      const second = tag("a", "button", arcade.advanced + " ↗");
+      second.href = mainURL + "&" + arcade.parameter + "=2";
+      actions.append(first, second);
+      root.append(actions);
+      element.append(root);
+      return;
+    }
     if (!mount) return;
     element.append(root);
     mount(root);
