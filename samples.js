@@ -535,7 +535,13 @@
     root.append(tag("p", "pbs-intro", "打开体验后点「加入搭配示例」，再试着把米饭改为 200 克。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal };
+  function ridge(root) {
+    const open = tag("a", "button primary", "进入单人练习 ↗");
+    open.href = projects.ridge.mainURL;
+    root.append(tag("p", "pbs-intro", "先在网页上体验赛道。运行包中的房间服务支持两个人进房同场跑。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

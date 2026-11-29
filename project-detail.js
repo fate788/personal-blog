@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    ridge: {
+      category:"实时联机 · 原创街机竞速",audience:"想邀朋友竞速的玩家",
+      summary:"分享房间码，两人准备后一起发车。依次通过检查点，先冲线获胜。短暂断网后回到原车位，继续同一局。",
+      images:["双人同场 · 松脊赛道","双客户端 · 比赛结算"],
+      process:[["创建房间","复制邀请链接或报出六位房间码。朋友加入后，两人分别点准备。"],["在山路上跑一圈","键盘或手机按键控制车辆，按顺序通过检查点。弯道松开油门，直路使用推进。"],["冲线后核对成绩","车辆过点和完赛时间由服务器记录，双方收到相同成绩。两人同意可再跑一局。"]],
+      testTitle:"两端如何核对同一场比赛？",result:"2",unit:"个客户端",resultLabel:"真实房间进场、同步、断线恢复和结算",
+      resultText:"双连接测试覆盖完赛、服务器成绩一致、掉线恢复和再赛。公开网页可练同一条赛道，完整双人联机随运行包提供。"
+    },
     meal: {
       category:"原生 Android · 日常饮食",audience:"想快速估算一餐热量的人",
       summary:"把米饭、鸡蛋、蔬菜和烹调用油按实际食用量加进这一餐。买来的酸奶和饮料可以照包装营养表添加。",
@@ -290,6 +298,7 @@
     if (id === "releaseops") links.push([source(id)+"#file=docs%2Fverified-docker.json", "查看容器验收记录", "真实 HTTP 结果与回退用时"]);
     if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
+    if (id === "ridge") links.push([source(id)+"#file=docs%2Fverified-race.json", "查看联机验证记录", "真实双连接与重连"]);
     if (id === "meal") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "断网使用与 APK 校验值"]);
     if (id === "fresh") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "离线使用与 APK 校验值"]);
     if (id === "fresh") links.push([source(id)+"#file=docs%2Fverified-reminder.json", "查看通知验收记录", "实际发送、静默与去重"]);
@@ -309,6 +318,7 @@
   }
 
   function productAction(id, p) {
+    if (id === "ridge") return `<a class="pd-product" href="${p.mainURL}">网页单人练习<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/ridge-run.zip" download>下载双人联机版<span aria-hidden="true">↓</span></a>`;
     if (id === "meal") return `<a class="pd-product" href="${p.mainURL}">立即估算<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/meal.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a>`;
     if (id === "fresh") return `<a class="pd-product" href="downloads/fresh.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页体验<span aria-hidden="true">↗</span></a>`;
     if (id === "inspection") return `<a class="pd-product" href="downloads/inspection.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">浏览器演练<span aria-hidden="true">↗</span></a>`;
@@ -350,7 +360,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>

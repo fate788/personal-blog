@@ -18,6 +18,16 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 const projects = {
+  ridge:{
+    name:"山脊竞速",version:"v1.0",sector:["gaming"],roles:["game","backend","web"],stack:"Canvas 2D / Node.js / WebSocket",
+    run:"ridge-run.zip",mainURL:"demos/ridge/index.html",extras:[],
+    pitch:"两名车手在原创山路上同场跑一圈。分享房间码、依次过检查点，断线后可回到原局。",
+    evidence:"两个独立客户端共享实时房间与同一份完赛成绩。公开网页可单人跑同一条赛道，联机服务随运行包提供。",
+    features:[["开房对战","分享房间码或邀请链接，两人准备后统一倒计时。"],["真实同场竞速","服务端计算车辆和有效过点，客户端平滑显示同场车辆。"],["断线返回","短暂掉线时为同一车手保留车位，比赛结束后双方可再跑一局。"]],
+    proof:{game:"原创赛道、车辆推进、离开路面后的速度限制，以及分段通过后的合法完赛。",backend:"房间服务器统一推进比赛并确定成绩。重连后继续原比赛，双方接收同一赛果。",web:"浏览器用 Canvas 绘制赛道和实时车辆，用插值改善快照间的运动，支持键盘和手机按键。"},
+    note:"两辆车如何看到同一场比赛？",teaser:"客户端只发送操控，房间服务器确认过点和冲线，再向双方广播。掉线时为原车手保留座位。",
+    parts:[["房间与车手分开","六位码用于进入房间，重连凭据用于恢复该标签页原本的车位。房间在内存中运行。"],["双方按相同规则完赛","服务器逐步执行操控，必须通过赛道上的顺序检查点，再按指定方向冲线。"],["渲染与结算分开","客户端在快照之间渲染过渡，最终成绩直接使用服务器记录。"]]
+  },
   meal:{
     name:"一餐热量",version:"v1.0",sector:["lifestyle"],roles:["mobile","web"],stack:"原生 Android / Java / SQLite / JavaScript",
     run:"meal-run.zip",mainURL:"demos/meal/index.html?v=1.0",extras:[],
