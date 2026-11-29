@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    beacon: {
+      category:"游戏客户端与玩法研发",audience:"玩家、游戏客户端和玩法研发人员",
+      summary:"在原创轨道星港关卡中调整中继器。端口接通就能沿线路供电，在预算耗尽前点亮全关信标。",
+      images:["初次接通供电","进阶关卡与多个信标"],
+      process:[["旋转中继","点击或用键盘选择中继器，将发光的线路向目标延伸。"],["在预算内点亮信标","每次旋转花费一次操作，撤销会恢复预算。三关逐步出现新的线路组合。"],["刷新后继续","进度保存在当前浏览器，重新打开时可接着解。"]],
+      testTitle:"三关都能在给定预算内通关吗？",result:"3",unit:"关",resultLabel:"独立验证最短解与实际浏览器通关",
+      resultText:"测试验证点亮条件、无效操作、撤销与存档重放。浏览器体验支持键盘和触控。"
+    },
     routing: {
       category:"AI 应用与客服运营",audience:"一线客服主管、客服平台和 AI 应用开发人员",
       summary:"工单进入队列后先给出可核对的分类建议。主管确认实际处理队伍，改派时留下依据。",
@@ -246,6 +254,7 @@
     if (id === "a11y") return `<a class="pd-product" href="${p.mainURL}">打开走查台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=fixed">体验修复版<span aria-hidden="true">↗</span></a>`;
     if (id === "canary") return `<a class="pd-product" href="${p.mainURL}">查看回滚证据<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;case=sparse">查看样本不足<span aria-hidden="true">↗</span></a>`;
     if (id === "routing") return `<a class="pd-product" href="${p.mainURL}">打开分派队列<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=evaluation">查看评测对照<span aria-hidden="true">↗</span></a>`;
+    if (id === "beacon") return `<a class="pd-product" href="${p.mainURL}">开始试玩<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;level=2">查看进阶关<span aria-hidden="true">↗</span></a>`;
     if (id === "apiregression") return `<a class="pd-product" href="${p.mainURL}">打开验收台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;candidate=candidate-b">运行修订版<span aria-hidden="true">↗</span></a>`;
     if (id === "manual") return `<a class="pd-product" href="${p.mainURL}">打开支持工作台<span aria-hidden="true">↗</span></a>`;
     if (id === "review") return `<a class="pd-product" href="${p.mainURL}">打开演示工作台<span aria-hidden="true">↗</span></a>`;
@@ -273,7 +282,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
@@ -283,7 +292,7 @@
       <div class="pd-explore">
         <section class="pd-sample" id="sample" aria-labelledby="pd-sample-heading"><h2 id="pd-sample-heading">交互样例</h2><div id="sample-slot"></div>${serviceLinks(p)}</section>
         <aside class="pd-evidence" aria-labelledby="pd-evidence-title">
-          <p class="pd-label">${["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
+          <p class="pd-label">${id==="beacon"?"关卡验收":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
           <div class="pd-measure"><strong>${record.result}</strong><span>${record.unit}</span></div>
           <p class="pd-measure-label">${record.resultLabel}</p><p class="pd-evidence-text">${record.resultText}</p>
         </aside>

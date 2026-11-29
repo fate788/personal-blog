@@ -479,7 +479,18 @@
     root.append(tag("p", "pbs-intro", "先处理一张低把握的工单，再到评测页核对四类工单的分类结果。"), actions);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing };
+  function beacon(root) {
+    const demo = projects.beacon.mainURL;
+    const first = tag("a", "button primary", "点亮第一座信标 ↗");
+    first.href = demo;
+    const branches = tag("a", "button", "试玩双向中继 ↗");
+    branches.href = demo + "&level=2";
+    const actions = tag("div", "linkrow");
+    actions.append(first, branches);
+    root.append(tag("p", "pbs-intro", "先接通单条航道，再试同时点亮两个信标。"), actions);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

@@ -13,6 +13,7 @@
 | 无障碍走查工作台 | [复核图书馆预约流程](https://fate788.github.io/personal-blog/demos/a11y/index.html?v=1.0)，自动定位问题、切换修复版本并记录键盘复核 | [accessibility-review](https://github.com/fate788/accessibility-review) |
 | 灰度发布决策台 | [回放两组发布指标](https://fate788.github.io/personal-blog/demos/canary/index.html?v=1.0)，定位放量、观察与回滚建议的窗口证据 | [canary-decision](https://github.com/fate788/canary-decision) |
 | 工单分派助手 | [复核和改派混合意图工单](https://fate788.github.io/personal-blog/demos/routing/index.html?v=1.0)，对照规则与候选分类的离线评测 | [ticket-routing](https://github.com/fate788/ticket-routing) |
+| 星港信标 | [试玩原创星港解谜](https://fate788.github.io/personal-blog/demos/beacon/index.html?v=1.0)，旋转中继，点亮三关信标 | [starport-beacon](https://github.com/fate788/starport-beacon) |
 | 接口回归验收台 | [打开发布评审](https://fate788.github.io/personal-blog/demos/apiregression/index.html?v=1.1)，筛查阻断用例，对照两版响应证据并复跑修订版 | [api-regression-lab](https://github.com/fate788/api-regression-lab) |
 | 商品搜索实验台 | [试搜桌面用品](https://fate788.github.io/personal-blog/demos/searchlab/index.html?v=1.2)，体验搜索建议、规格对比和购物袋，在评测台逐词核对排序 | [shop-search-lab](https://github.com/fate788/shop-search-lab) |
 | 移动盘点工作台 | [体验断网盘点与差异复核](https://fate788.github.io/personal-blog/demos/inventory/)，录入两份实点并追查复核依据 | [mobile-inventory](https://github.com/fate788/mobile-inventory) |

@@ -1,19 +1,32 @@
 "use strict";
 const roleNames = {backend:"业务后端",web:"Web 前端",mobile:"移动客户端",sre:"运维开发 / SRE",qa:"测试开发",data:"数据工程",ai:"AI 应用",algo:"搜索与推荐算法",security:"应用安全与隐私",iot:"物联网应用开发"};
 roleNames.optimization = "运筹优化";
+roleNames.game = "游戏客户端 / 玩法研发";
 const industryNames = {campus:"校园教育",trade:"电商支付",platform:"跨行业运维平台",health:"智慧医疗",logistics:"物流与本地生活",content:"内容推荐",iot:"物联网"};
 const groups = [
   {id:"product",name:"产品研发",roles:["backend","web","mobile"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
   {id:"platform",name:"平台可靠性",roles:["sre","qa"],description:"从灰度发布、故障响应和接口回归，查看指标、验收规则和异常证据。"},
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
   {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
-  {id:"security",name:"应用安全与隐私",roles:["security"],description:"从临时授权、访问审计和日志脱敏，看权限和数据如何得到保护。"}
+  {id:"security",name:"应用安全与隐私",roles:["security"],description:"从临时授权、访问审计和日志脱敏，看权限和数据如何得到保护。"},
+  {id:"game",name:"游戏开发",roles:["game"],description:"体验原创 2D 关卡，查看供电传播、撤销和进度恢复。"}
 ];
 industryNames.support = "产品帮助中心";
 industryNames.collaboration = "研发协作";
 industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
+industryNames.gaming = "游戏与互动娱乐";
 const projects = {
+  beacon:{
+    name:"星港信标",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Godot 4 / 2D 游戏 / 图遍历",
+    run:"beacon-run.zip",mainURL:"demos/beacon/index.html?v=1.0",extras:[],
+    pitch:"转动轨道星港的中继器，在有限的操作预算内接通信标。三个原创关卡从单段连通逐步加入分支和备用线路。",
+    evidence:"浏览器可试玩三关，可用键盘或触屏。撤销返还一次操作，刷新后从当前关卡继续。",
+    features:[["三关解谜","用轨道供电唤醒一个或多个信标，实时显示已连通的线路。"],["键盘、鼠标与触屏","选择中继后旋转。撤销或重开可以重新尝试。"],["关卡进度","按操作记录恢复关卡，完成后进入下一关。"]],
+    proof:{game:"网页和 Godot 版共享关卡数据。使用搜索验证每关在预算内可通，恢复时重放操作。",web:"支持小屏触控和桌面键盘，实时同步棋盘、能量余量和通关状态。"},
+    note:"怎样判断所有信标都接到了电？",teaser:"从能源起点检查双向端口，再将结果映射到棋盘状态。",
+    parts:[["看懂一段供电","两个相邻设备的端口必须相对接，供电才会穿过。"],["用预算限制选择","每次旋转消耗一次操作。撤销恢复旋转前的状态和预算。"],["按操作验证存档","保存关卡标识和历史。加载时依次验证仍然有效的操作，恢复能量与信标状态。"]]
+  },
   routing:{
     name:"工单分派助手",version:"v1.0",sector:["support","enterprise"],roles:["ai","algo","web"],stack:"JavaScript / Node.js / 文本分类 / Macro-F1",
     run:"routing-run.zip",mainURL:"demos/routing/index.html?v=1.0",extras:[],
