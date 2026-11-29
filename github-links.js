@@ -3,6 +3,7 @@
 window.blogGitHub = {
   profile: "https://github.com/fate788",
   repositories: {
+    meal: "https://github.com/fate788/meal-calorie-android",
     fresh: "https://github.com/fate788/fresh-pantry-android",
     inspection: "https://github.com/fate788/android-field-inspection",
     releaseops: "https://github.com/fate788/release-recovery-lab",

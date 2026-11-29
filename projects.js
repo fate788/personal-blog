@@ -18,6 +18,16 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 const projects = {
+  meal:{
+    name:"一餐热量",version:"v1.0",sector:["lifestyle"],roles:["mobile","web"],stack:"原生 Android / Java / SQLite / JavaScript",
+    run:"meal-run.zip",mainURL:"demos/meal/index.html?v=1.0",extras:[],
+    pitch:"选米饭、鸡蛋、蔬菜和炒菜用油，按吃下的重量算一餐。包装食品可照着营养表录入。",
+    evidence:"原生与网页共用 28 个有出处的食物条目。示例午餐加总 509.7 kcal，界面显示约 510 kcal。",
+    features:[["按实际食用重量估算","查看熟制、生食和可食部分等口径，输入克数加入本餐。"],["用包装标签补录","支持 kcal、kJ、每 100 克和每份，保存录入依据。"],["保存和沿用一餐","离线保存、查阅历史，常吃组合可作为新草稿。"]],
+    proof:{mobile:"Android 原生界面，以 SQLite 事务保存本餐快照和草稿。",web:"单文件可离线打开，使用十进制输入和整数分子计算，先加总再取整。"},
+    note:"一餐里的千焦和千卡怎么加？",teaser:"把克数、份数与包装单位统一到相同口径，用同一餐复查 Android 与网页的结果。",
+    parts:[["随食物保留口径","常见食物注明生熟、可食部分、每 100 克能量与来源编号。"],["统一单位再加总","按标签换算每项热量，保留计算精度，整餐最后四舍五入。"],["把常吃组合复制为草稿","保存独立餐次快照。从历史沿用后可以改份量。"]]
+  },
   fresh:{
     name:"鲜期",version:"v1.0",sector:["lifestyle"],roles:["mobile","web"],stack:"原生 Android / Java / SQLite / AlarmManager",
     run:"fresh-run.zip",mainURL:"demos/fresh/index.html?v=1.0",extras:[],

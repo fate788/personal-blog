@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    meal: {
+      category:"原生 Android · 日常饮食",audience:"想快速估算一餐热量的人",
+      summary:"把米饭、鸡蛋、蔬菜和烹调用油按实际食用量加进这一餐。买来的酸奶和饮料可以照包装营养表添加。",
+      images:["原生 Android · 一餐估算和查找食物","原生 Android · 包装换算和历史详情"],
+      process:[["选择食物和用量","搜索米饭、鸡蛋等常见食物，确认生熟状态，录入实际吃掉的克数。"],["添加包装食品或用油","按每 100 克或每份录入包装能量，支持 kcal 和 kJ。把炒菜吃到的油单独加入。"],["查看和保存本餐","先加总再取整。可以从历史详情沿用常吃的搭配，再改份量。"]],
+      testTitle:"用同一份午餐核对",result:"510",unit:"kcal",resultLabel:"米饭、水煮蛋、鸡胸肉、西兰花和食用油的估算总量",
+      resultText:"示例精确和为 509.7 kcal。Android 15 模拟器和网页复跑食物录入、包装换算及本地记录。实际热量随配方和用量变化。"
+    },
     fresh: {
       category:"原生 Android · 日常生活",audience:"在家做饭、采购食材的人",
       summary:"买回食材随手记日期，打开首页就知道哪些要先处理。出门前用购物清单记缺什么，买到后勾选。",
@@ -282,6 +290,7 @@
     if (id === "releaseops") links.push([source(id)+"#file=docs%2Fverified-docker.json", "查看容器验收记录", "真实 HTTP 结果与回退用时"]);
     if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
+    if (id === "meal") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "断网使用与 APK 校验值"]);
     if (id === "fresh") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "离线使用与 APK 校验值"]);
     if (id === "fresh") links.push([source(id)+"#file=docs%2Fverified-reminder.json", "查看通知验收记录", "实际发送、静默与去重"]);
     return `<section class="pd-resources" aria-labelledby="pd-resource-title">
@@ -300,6 +309,7 @@
   }
 
   function productAction(id, p) {
+    if (id === "meal") return `<a class="pd-product" href="${p.mainURL}">立即估算<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/meal.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a>`;
     if (id === "fresh") return `<a class="pd-product" href="downloads/fresh.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页体验<span aria-hidden="true">↗</span></a>`;
     if (id === "inspection") return `<a class="pd-product" href="downloads/inspection.apk" download>下载 Android APK<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">浏览器演练<span aria-hidden="true">↗</span></a>`;
     if (id === "releaseops") return `<a class="pd-product" href="${p.mainURL}">打开演练台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;scenario=regression">直达发布后异常<span aria-hidden="true">↗</span></a>`;
@@ -340,7 +350,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>

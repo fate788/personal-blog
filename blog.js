@@ -7,7 +7,7 @@ const entries=Object.entries(projects);
 const localPreview=["127.0.0.1","localhost"].includes(location.hostname) && location.port==="8795";
 const source=id=>"source/"+id+"/index.html";
 const zip=id=>"downloads/"+id+"-source.zip";
-const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","nightbend","orangestall","releaseops","inspection","fresh"]);
+const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","nightbend","orangestall","releaseops","inspection","fresh","meal"]);
 const caseLink=id=>standaloneProjects.has(id)?"projects/"+id+"/index.html":"#project/"+id;
 const sampleLink=id=>caseLink(id)+"?view=sample";
 const noteLink=id=>"#note/"+id;
@@ -15,6 +15,7 @@ const codePaths={manual:["engine.py",372],campus:["src/main/java/cn/campus/event
 const deepCode=id=>source(id)+"#"+new URLSearchParams({file:codePaths[id][0],line:codePaths[id][1]});
 const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
 const captions={
+  meal:["原生 Android 的一餐估算和食物搜索。","包装标签录入和本机保存的餐次详情。"],
   fresh:["原生食材清单按到期日排列，可以筛出需要优先处理的记录。","购物清单可把买到的项目勾选，设置中可按需开启到期通知。"],
   inspection:["原生 Android 的巡检任务列表，可打开点位记录现场结果。","原生应用显示本机录入与服务端版本，先对照再决定采用哪一份。"],
   releaseops:["普通发布完成。实际服务入口指向候选版，界面保留旧槽与验证明细。","报价失败后回到上一版，可以逐条核对探针结果、切回和恢复确认。"],
@@ -61,6 +62,7 @@ codePaths.nightbend = ["game.mjs",153];
 codePaths.orangestall = ["game.mjs",96];
 codePaths.releaseops = ["engine.mjs",38];
 codePaths.inspection = ["app/src/main/java/com/fieldcraft/inspection/InspectionStore.java",209];
+codePaths.meal = ["app/src/main/java/com/mealcalorie/app/CalorieMath.java",46];
 codePaths.fresh = ["app/src/main/java/com/freshpantry/app/PantryStore.java",95];
 runtime.review = "浏览器演示可直接打开，使用虚构的 IT 服务台项目。完整运行包的构建和启动步骤见 README。";
 runtime.access = "在线版使用虚构报表和浏览器演练数据。Node.js 22.13 或以上版本可启动 SQLite 服务，也可配置团队账号与自己的资源。";
@@ -81,6 +83,7 @@ runtime.nightbend = "打开网页即可试玩。下载离线试玩包后解压�
 runtime.orangestall = "打开网页即可试玩。下载离线试玩包后解压，双击 index.html。营业纪录保存在当前浏览器。";
 runtime.releaseops = "公开页在浏览器中演练。完整运行包解压后，用 Node.js 22 或更新版本运行 npm start，可启动真实测试进程。Docker 模式见 README。";
 runtime.inspection = "安装包支持 Android 8.0 及以上。应用含合成巡检数据，离线可录入。完整运行包含本机同步服务与连接说明。";
+runtime.meal = "体验 APK 支持 Android 8.0 及以上。无需登录或联网。网页可保存到当前浏览器。";
 runtime.fresh = "体验 APK 支持 Android 8.0 及以上。无需登录或联网，可直接添加自己的食材。完整运行包含 APK、源码与离线网页。";
 const textLink=(url,label)=>'<a class="textlink" href="'+url+'">'+label+'</a>';
 const button=(url,label,primary=false,download=false)=>'<a class="button'+(primary?' primary':'')+'" href="'+url+'"'+(download?' download':'')+'>'+label+'</a>';

@@ -529,7 +529,13 @@
     root.append(tag("p", "pbs-intro", "可以先加入示例，再尝试筛选临期食材，或在购物清单勾掉一项。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh };
+  function meal(root) {
+    const open = tag("a", "button primary", "算一餐热量 ↗");
+    open.href = projects.meal.mainURL;
+    root.append(tag("p", "pbs-intro", "打开体验后点「加入搭配示例」，再试着把米饭改为 200 克。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");
