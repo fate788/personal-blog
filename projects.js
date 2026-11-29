@@ -17,6 +17,16 @@ industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 const projects = {
+  releaseops:{
+    name:"发布与回滚演练台",version:"v1.0",sector:["platform"],roles:["sre","qa","backend"],stack:"Node.js / HTTP / Docker / 双槽发布",
+    run:"releaseops-run.zip",mainURL:"demos/releaseops/index.html?v=1.0",extras:[],
+    pitch:"启动候选版本，验证就绪和报价接口，再切换服务入口。切流后报价失败时，自动恢复到上一版并复验。",
+    evidence:"发布后异常场景记录 HTTP 503，随后同一入口返回 HTTP 200、旧版本和 3,750 分报价。",
+    features:[["双槽切流","当前版继续接收流量。候选版在另一槽内启动并接受就绪、报价校验。"],["自动与手动回退","上线后的多件报价失败时自动切回。也可手动回滚到保留并可验证的版本。"],["可导出证据","核对运行编号、实际版本、HTTP 状态、金额和回退用时。"]],
+    proof:{sre:"操作真实本机服务，保留旧槽以缩短异常回退，恢复后继续验证实际报价入口。",qa:"复跑正常放行、就绪失败和切流后失败三种路径，核对 HTTP、版本和金额。",backend:"将调度判断和运行环境分开，真实进程、容器和浏览器演练共用编排规则。"},
+    note:"为什么就绪检查通过后还需要跑报价？",teaser:"候选版可以正常启动，却在三件商品报价时报错。用真实入口复验切流和回退是否生效。",
+    parts:[["先验证候选槽","请候选版本返回就绪状态，再在备用槽试一件报价。"],["对实际入口验收","流量切换后试三件，检查状态码、响应版本和总价。"],["复查回退证据","失败时恢复旧槽，记录何时切回、旧版本的实际响应及这次回退用时。"]]
+  },
   nightbend:{
     name:"夜行弯道",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Canvas 2D / 车辆运动与赛道投影",
     run:"nightbend-run.zip",mainURL:"demos/nightbend/index.html?v=1.0",extras:[],

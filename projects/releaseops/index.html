@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="../../index.html">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171c20">
+  <meta name="author" content="李子衡">
+  <meta name="description" content="李子衡的发布与回滚演练台。在隔离环境中验证候选版、切换入口和自动回退。">
+  <title>发布与回滚演练台 · 李子衡的个人博客</title>
+  <link rel="canonical" href="https://fate788.github.io/personal-blog/projects/releaseops/index.html">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="blog.css?rev=11">
+  <link rel="stylesheet" href="samples.css?rev=15">
+  <link rel="stylesheet" href="project-detail.css?rev=31">
+  <script defer src="github-links.js?rev=34"></script>
+  <script defer src="projects.js?rev=38"></script>
+  <script defer src="samples.js?rev=37"></script>
+  <script defer src="project-detail.js?rev=37"></script>
+  <script defer src="blog.js?rev=39"></script>
+</head>
+<body>
+  <a href="projects/releaseops/index.html#content" class="skip">跳到正文</a>
+  <header class="mast"><div class="shell mast-inner">
+    <a href="#home" class="identity" aria-label="李子衡的个人博客，首页"><span class="signature" aria-hidden="true"><i></i><i></i><i></i></span><strong>李子衡</strong><span class="brand-extra">个人博客</span></a>
+    <nav aria-label="博客导航"><a href="#home" data-page="home">首页</a><a href="#projects" data-page="projects" aria-current="page">作品</a><a href="#notes" data-page="notes">文章</a><a href="#contact" data-page="contact">联系</a></nav>
+    <address class="mast-contact" aria-label="联系李子衡">
+      <a href="mailto:1316241517@qq.com"><span>邮箱</span>1316241517@qq.com</a>
+      <a href="tel:19137523310"><span>电话</span>19137523310</a>
+      <a rel="me" href="https://github.com/fate788"><span>GitHub</span><b>@fate788</b></a>
+    </address>
+  </div></header>
+  <div class="category-band" hidden><nav class="category-strip shell" aria-label="项目分类" id="categories"></nav></div>
+  <main id="content" class="shell" tabindex="-1" data-project="releaseops">
+    <article class="pd-case pd-releaseops">
+      <nav class="pd-crumb" aria-label="面包屑"><a href="#home">首页</a><span aria-hidden="true">/</span><a href="#projects">作品</a><span aria-hidden="true">/</span><span aria-current="page">发布与回滚演练台</span></nav>
+      <div class="pd-lead">
+        <header class="pd-intro">
+          <p class="pd-topic"><span>发布工程与 SRE</span><span>v1.0</span></p>
+          <h1>发布与回滚演练台</h1>
+          <p class="pd-summary">发布候选版，对实际报价入口验收。故障发生时回退到旧版并复验。</p>
+          <dl class="pd-facts"><div><dt>技术栈</dt><dd>Node.js / HTTP / Docker / 双槽发布</dd></div>
+            <div><dt>GitHub</dt><dd><a class="repo-link" href="https://github.com/fate788/release-recovery-lab">fate788 / release-recovery-lab</a></dd></div></dl>
+          <div class="pd-actions"><a class="pd-product" href="demos/releaseops/index.html?v=1.0">打开演练台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="demos/releaseops/index.html?v=1.0&amp;scenario=regression">直达发布后异常<span aria-hidden="true">↗</span></a><a class="pd-read" href="source/releaseops/index.html">在线读源码<span aria-hidden="true">↗</span></a></div>
+        </header>
+        <figure class="pd-gallery" aria-label="产品实屏">
+          <a class="screenbtn pd-screen" href="images/releaseops-main.webp?v=v1.0"><img src="images/releaseops-main.webp?v=v1.0" alt="发布版本、切流状态及报价门禁"></a>
+          <figcaption class="pd-caption">核对实际服务版本、HTTP 状态和报价金额。</figcaption>
+        </figure>
+      </div>
+    </article>
+  </main>
+  <footer class="foot"><div class="shell foot-inner"><div><a href="#home"><b>李子衡的个人博客</b></a><span>计算机专业学生</span></div></div></footer>
+  <dialog id="gallery" aria-label="产品截图">
+    <div class="dialog-bar"><span id="photo-caption"></span><div class="gallery-actions">
+      <button type="button" id="gallery-size" aria-controls="photo-viewport">原始尺寸</button>
+      <button type="button" id="close-gallery">关闭大图</button>
+    </div></div>
+    <div id="photo-viewport" tabindex="0" role="region" aria-label="截图，可滚动查看"><img id="photo" alt=""></div>
+  </dialog>
+</body>
+</html>

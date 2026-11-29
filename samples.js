@@ -501,7 +501,18 @@
     root.append(tag("p", "pbs-intro", "从旧港学会钩索和冲刺，然后试试潮水上涨时的高位路线。"), actions);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline };
+  function releaseops(root) {
+    const demo = projects.releaseops.mainURL;
+    const normal = tag("a", "button primary", "正常发布 ↗");
+    normal.href = demo;
+    const failed = tag("a", "button", "切流后异常 ↗");
+    failed.href = demo + "&scenario=regression";
+    const actions = tag("div", "linkrow");
+    actions.append(normal, failed);
+    root.append(tag("p", "pbs-intro", "在网页中复跑正常发布，或查看候选版在切流后自动回到旧版本。"), actions);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");
