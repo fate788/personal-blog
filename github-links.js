@@ -3,6 +3,7 @@
 window.blogGitHub = {
   profile: "https://github.com/fate788",
   repositories: {
+    tideline: "https://github.com/fate788/tideline-escape",
     beacon: "https://github.com/fate788/starport-beacon",
     routing: "https://github.com/fate788/ticket-routing",
     canary: "https://github.com/fate788/canary-decision",

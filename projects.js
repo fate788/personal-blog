@@ -9,7 +9,7 @@ const groups = [
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
   {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
   {id:"security",name:"应用安全与隐私",roles:["security"],description:"从临时授权、访问审计和日志脱敏，看权限和数据如何得到保护。"},
-  {id:"game",name:"游戏开发",roles:["game"],description:"体验原创 2D 关卡，查看供电传播、撤销和进度恢复。"}
+  {id:"game",name:"游戏开发",roles:["game"],description:"体验原创横版动作与解谜，查看关卡、输入、物理和动画实现。"}
 ];
 industryNames.support = "产品帮助中心";
 industryNames.collaboration = "研发协作";
@@ -17,6 +17,16 @@ industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 const projects = {
+  tideline:{
+    name:"回潮线",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Canvas 2D / 固定时间步",
+    run:"tideline-run.zip",mainURL:"demos/tideline/index.html?v=1.0",extras:[],
+    pitch:"用钩索跨过断桥，冲过旧港的巡逻机，在涨潮前带着动力芯撤离。",
+    evidence:"两张手工关卡可完整通关。键盘与触屏支持跑跳、钩索和空中冲刺。",
+    features:[["横版动作","跑跳、钩索越过断桥，冲刺可以击破巡逻机。"],["涨潮路线","低处平台会被淹没，以高位路线抵达撤离点。"],["检查点和记录","失误可从检查点继续，本地保留最快通关时间和碎片纪录。"]],
+    proof:{game:"分离固定时间步模拟与 Canvas 绘制。两关覆盖钩索、空中冲刺、涨潮和撤离结算。",web:"键盘和多点触屏共用游戏输入，支持暂停、全屏、降低动画与离线运行。"},
+    note:"怎么让钩索跨过平台时保持手感一致？",teaser:"在固定时间步处理输入与碰撞，再按玩家的动作状态绘制角色、钩索与特效。",
+    parts:[["合并多种输入","键盘和触屏进入同一套动作状态，短促按键会保留到下一次更新。"],["把物理和画面分开","规则计算位置、碰撞、潮水与胜负，绘制按状态更新动画和镜头。"],["复验关卡","测试重放两条完整路线，再验证不取动力芯无法撤离、潮水封路和检查点恢复。"]]
+  },
   beacon:{
     name:"星港信标",version:"v1.0",sector:["gaming"],roles:["game","web"],stack:"JavaScript / Godot 4 / 2D 游戏 / 图遍历",
     run:"beacon-run.zip",mainURL:"demos/beacon/index.html?v=1.0",extras:[],

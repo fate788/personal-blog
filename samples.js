@@ -490,7 +490,18 @@
     root.append(tag("p", "pbs-intro", "先接通单条航道，再试同时点亮两个信标。"), actions);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon };
+  function tideline(root) {
+    const demo = projects.tideline.mainURL;
+    const first = tag("a", "button primary", "旧港抢修 ↗");
+    first.href = demo;
+    const flood = tag("a", "button", "闸门追潮 ↗");
+    flood.href = demo + "&stage=2";
+    const actions = tag("div", "linkrow");
+    actions.append(first, flood);
+    root.append(tag("p", "pbs-intro", "从旧港学会钩索和冲刺，然后试试潮水上涨时的高位路线。"), actions);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

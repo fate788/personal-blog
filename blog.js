@@ -7,7 +7,7 @@ const entries=Object.entries(projects);
 const localPreview=["127.0.0.1","localhost"].includes(location.hostname) && location.port==="8795";
 const source=id=>"source/"+id+"/index.html";
 const zip=id=>"downloads/"+id+"-source.zip";
-const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon"]);
+const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline"]);
 const caseLink=id=>standaloneProjects.has(id)?"projects/"+id+"/index.html":"#project/"+id;
 const sampleLink=id=>caseLink(id)+"?view=sample";
 const noteLink=id=>"#note/"+id;
@@ -15,6 +15,7 @@ const codePaths={manual:["engine.py",372],campus:["src/main/java/cn/campus/event
 const deepCode=id=>source(id)+"#"+new URLSearchParams({file:codePaths[id][0],line:codePaths[id][1]});
 const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
 const captions={
+  tideline:["在旧港甩出钩索，越过跳跃无法直接通过的断桥。","追潮关卡的高位路线、上涨的潮水和撤离信号。"],
   beacon:["在接近航道旋转中继器，沿供电线路点亮第一座信标。","在进阶关卡的多个分支上核对端口、能量和点亮状态。"],
   routing:["查看低把握的混合意图工单，核对推荐队伍并人工改派。","同一标注批次对照规则和候选，查看混淆矩阵和错例。"],
   canary:["回归案例定位第 25 分钟的回滚建议与候选指标。","样本不足时按窗口核对缺测与继续观察的理由。"],
@@ -50,6 +51,7 @@ codePaths.a11y = ["engine.mjs",157];
 codePaths.canary = ["engine.mjs",149];
 codePaths.routing = ["engine.mjs",73];
 codePaths.beacon = ["game.mjs",80];
+codePaths.tideline = ["game.mjs",326];
 runtime.review = "浏览器演示可直接打开，使用虚构的 IT 服务台项目。完整运行包的构建和启动步骤见 README。";
 runtime.access = "在线版使用虚构报表和浏览器演练数据。Node.js 22.13 或以上版本可启动 SQLite 服务，也可配置团队账号与自己的资源。";
 runtime.funnel = "公开版在浏览器中使用合成样本，可亲自报名。完整运行包需要 Node.js 22.13 或以上版本，按 README 启动分析服务和校园场务联动。";
@@ -64,6 +66,7 @@ runtime.a11y = "公开版在浏览器当前页面操作与检查。Node.js 22 �
 runtime.canary = "公开版在浏览器处理发布观测。Node.js 22 或更新版本运行 npm run build 生成离线工作台，CLI 支持导入与报告。";
 runtime.routing = "公开版在浏览器离线分类与复核。Node.js 22 或更新版本可运行 npm run build 生成离线工作台，也可启用 CLI 复跑评测。";
 runtime.beacon = "打开浏览器试玩，进度保存在当前浏览器。Node.js 22 或更新版本可用 npm run build 构建离线版。";
+runtime.tideline = "打开网页即可试玩。下载离线试玩包后解压，双击 index.html。最快时间和碎片纪录保存在当前浏览器。";
 const textLink=(url,label)=>'<a class="textlink" href="'+url+'">'+label+'</a>';
 const button=(url,label,primary=false,download=false)=>'<a class="button'+(primary?' primary':'')+'" href="'+url+'"'+(download?' download':'')+'>'+label+'</a>';
 const routeTo=(role="",industry="",group="")=>{

@@ -5,11 +5,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const site = fileURLToPath(new URL("../", import.meta.url));
-const projects = ["campus", "ledger", "incident", "clinic", "manual", "review", "access", "funnel", "inventory", "searchlab", "apiregression", "coldchain", "logprivacy", "roster", "lineage", "a11y", "canary", "routing", "beacon"];
+const projects = ["campus", "ledger", "incident", "clinic", "manual", "review", "access", "funnel", "inventory", "searchlab", "apiregression", "coldchain", "logprivacy", "roster", "lineage", "a11y", "canary", "routing", "beacon", "tideline"];
 const inventoryDemo = "demos/inventory";
 const pages = [
   "index.html", "projects/inventory/index.html", "projects/searchlab/index.html", "projects/apiregression/index.html", "projects/coldchain/index.html", "projects/logprivacy/index.html", "projects/roster/index.html", "projects/lineage/index.html", "projects/a11y/index.html", "projects/canary/index.html", "projects/routing/index.html", "projects/beacon/index.html",
-  ...projects.map(key => `source/${key}/index.html`), inventoryDemo + "/index.html", "demos/searchlab/index.html", "demos/apiregression/index.html", "demos/coldchain/index.html", "demos/logprivacy/index.html", "demos/roster/index.html", "demos/lineage/index.html", "demos/a11y/index.html", "demos/canary/index.html", "demos/routing/index.html", "demos/beacon/index.html"
+  ...projects.map(key => `source/${key}/index.html`), inventoryDemo + "/index.html", "demos/searchlab/index.html", "demos/apiregression/index.html", "demos/coldchain/index.html", "demos/logprivacy/index.html", "demos/roster/index.html", "demos/lineage/index.html", "demos/a11y/index.html", "demos/canary/index.html", "demos/routing/index.html", "demos/beacon/index.html",
+  "projects/tideline/index.html", "demos/tideline/index.html",
 ];
 assert(statSync(path.join(site, "demos/review/index.html")).isFile(), "Missing requirements review demo");
 assert(statSync(path.join(site, "demos/manual/index.html")).isFile(), "Missing support workspace demo");
@@ -21,6 +22,8 @@ const readingRoom = readFileSync(path.join(site, "demos/a11y/media/reading-room.
 assert.equal(readingRoom.subarray(8, 12).toString("ascii"), "WEBP", "Missing reading-room photo");
 const starport = readFileSync(path.join(site, "demos/beacon/media/starport.webp"));
 assert.equal(starport.subarray(8, 12).toString("ascii"), "WEBP", "Missing the Starport Beacon backdrop");
+const harbor = readFileSync(path.join(site, "demos/tideline/media/harbor.webp"));
+assert.equal(harbor.subarray(8, 12).toString("ascii"), "WEBP", "Missing the Tideline harbor backdrop");
 const inventoryManifest = JSON.parse(readFileSync(path.join(site, inventoryDemo, "manifest.webmanifest"), "utf8"));
 assert(inventoryManifest.icons.some(icon => icon.sizes === "192x192"), "Missing inventory app icon");
 assert(inventoryManifest.icons.some(icon => icon.sizes === "512x512"), "Missing inventory installation icon");

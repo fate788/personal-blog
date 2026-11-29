@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    tideline: {
+      category:"游戏客户端与玩法研发",audience:"横版动作游戏玩家",
+      summary:"用钩索跨过旧港的断桥，冲破巡逻机。在低处被潮水淹没前，带着动力芯赶到撤离点。",
+      images:["旧港抢修 · 钩索跨过断桥","闸门追潮 · 高位撤离"],
+      process:[["跑跳，通过旧港","跟着场景提示移动和跳跃。靠近亮起的挂点时使用钩索。"],["拿芯片，躲开潮水","冲刺可以撞开巡逻机。闸门涨潮后，用更高的路线继续。"],["撤离与再挑战","拿到动力芯并抵达出口。可以再挑战最快时间，或改走另一条路线收集碎片。"]],
+      testTitle:"动作、关卡和检查点",result:"2",unit:"关",resultLabel:"可完整通关的原创关卡",
+      resultText:"自动回归覆盖两关通关路线、钩索跨沟、冲刺、潮水和检查点重试。"
+    },
     beacon: {
       category:"游戏客户端与玩法研发",audience:"玩家、游戏客户端和玩法研发人员",
       summary:"在原创轨道星港关卡中调整中继器。端口接通就能沿线路供电，在预算耗尽前点亮全关信标。",
@@ -255,6 +263,7 @@
     if (id === "canary") return `<a class="pd-product" href="${p.mainURL}">查看回滚证据<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;case=sparse">查看样本不足<span aria-hidden="true">↗</span></a>`;
     if (id === "routing") return `<a class="pd-product" href="${p.mainURL}">打开分派队列<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=evaluation">查看评测对照<span aria-hidden="true">↗</span></a>`;
     if (id === "beacon") return `<a class="pd-product" href="${p.mainURL}">开始试玩<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;level=2">查看进阶关<span aria-hidden="true">↗</span></a>`;
+    if (id === "tideline") return `<a class="pd-product" href="${p.mainURL}">开始试玩<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;stage=2">直达追潮关<span aria-hidden="true">↗</span></a>`;
     if (id === "apiregression") return `<a class="pd-product" href="${p.mainURL}">打开验收台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;candidate=candidate-b">运行修订版<span aria-hidden="true">↗</span></a>`;
     if (id === "manual") return `<a class="pd-product" href="${p.mainURL}">打开支持工作台<span aria-hidden="true">↗</span></a>`;
     if (id === "review") return `<a class="pd-product" href="${p.mainURL}">打开演示工作台<span aria-hidden="true">↗</span></a>`;
@@ -282,7 +291,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
@@ -292,7 +301,7 @@
       <div class="pd-explore">
         <section class="pd-sample" id="sample" aria-labelledby="pd-sample-heading"><h2 id="pd-sample-heading">交互样例</h2><div id="sample-slot"></div>${serviceLinks(p)}</section>
         <aside class="pd-evidence" aria-labelledby="pd-evidence-title">
-          <p class="pd-label">${id==="beacon"?"关卡验收":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
+          <p class="pd-label">${["beacon","tideline"].includes(id)?"关卡验收":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
           <div class="pd-measure"><strong>${record.result}</strong><span>${record.unit}</span></div>
           <p class="pd-measure-label">${record.resultLabel}</p><p class="pd-evidence-text">${record.resultText}</p>
         </aside>
