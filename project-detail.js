@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    routing: {
+      category:"AI 应用与客服运营",audience:"一线客服主管、客服平台和 AI 应用开发人员",
+      summary:"工单进入队列后先给出可核对的分类建议。主管确认实际处理队伍，改派时留下依据。",
+      images:["复核混合意图工单","候选分类器的评测与错例"],
+      process:[["核对工单建议","打开描述同时提到票据与登录的工单，看看触发人工复核的原因。"],["确认或改派","选择实际负责的队伍。改派时记录原因，再查看分派历史。"],["查看同批评测","打开评测页，核对关键词基线与候选在同一批合成工单上的预测和错误分布。"]],
+      testTitle:"同一批工单上，两种分类方法表现如何？",result:"0.505 → 0.851",unit:"",resultLabel:"Macro-F1 · 关键词规则到候选",
+      resultText:"40 条合成评测工单上，命中从 20 条增到 34 条。候选有 6 条误派，其中 3 条被标为建议复核。"
+    },
     canary: {
       category:"发布工程与 SRE",audience:"值班运维、测试和发布负责人",
       summary:"回放每一窗的稳定与候选指标。对照样本量、错误率和窗口内 P95，核对继续观察、放量和回滚建议。",
@@ -237,6 +245,7 @@
     if (id === "lineage") return `<a class="pd-product" href="${p.mainURL}">打开影响分析<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;case=unused">查看未引用字段<span aria-hidden="true">↗</span></a>`;
     if (id === "a11y") return `<a class="pd-product" href="${p.mainURL}">打开走查台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=fixed">体验修复版<span aria-hidden="true">↗</span></a>`;
     if (id === "canary") return `<a class="pd-product" href="${p.mainURL}">查看回滚证据<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;case=sparse">查看样本不足<span aria-hidden="true">↗</span></a>`;
+    if (id === "routing") return `<a class="pd-product" href="${p.mainURL}">打开分派队列<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;view=evaluation">查看评测对照<span aria-hidden="true">↗</span></a>`;
     if (id === "apiregression") return `<a class="pd-product" href="${p.mainURL}">打开验收台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}&amp;candidate=candidate-b">运行修订版<span aria-hidden="true">↗</span></a>`;
     if (id === "manual") return `<a class="pd-product" href="${p.mainURL}">打开支持工作台<span aria-hidden="true">↗</span></a>`;
     if (id === "review") return `<a class="pd-product" href="${p.mainURL}">打开演示工作台<span aria-hidden="true">↗</span></a>`;
@@ -264,7 +273,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
@@ -274,7 +283,7 @@
       <div class="pd-explore">
         <section class="pd-sample" id="sample" aria-labelledby="pd-sample-heading"><h2 id="pd-sample-heading">交互样例</h2><div id="sample-slot"></div>${serviceLinks(p)}</section>
         <aside class="pd-evidence" aria-labelledby="pd-evidence-title">
-          <p class="pd-label">${["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
+          <p class="pd-label">${["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
           <div class="pd-measure"><strong>${record.result}</strong><span>${record.unit}</span></div>
           <p class="pd-measure-label">${record.resultLabel}</p><p class="pd-evidence-text">${record.resultText}</p>
         </aside>

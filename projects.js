@@ -6,8 +6,7 @@ const groups = [
   {id:"product",name:"产品研发",roles:["backend","web","mobile"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
   {id:"platform",name:"平台可靠性",roles:["sre","qa"],description:"从灰度发布、故障响应和接口回归，查看指标、验收规则和异常证据。"},
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
-  {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"从检索排序、证据评测和客服排班看规则如何落到可验证的算法结果。",planned:[
-    ["带出处的制度问答","用固定版本的公开手册作答，核对每个引用，记录无依据问题的拒答情况。"]]},
+  {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
   {id:"security",name:"应用安全与隐私",roles:["security"],description:"从临时授权、访问审计和日志脱敏，看权限和数据如何得到保护。"}
 ];
 industryNames.support = "产品帮助中心";
@@ -15,6 +14,16 @@ industryNames.collaboration = "研发协作";
 industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 const projects = {
+  routing:{
+    name:"工单分派助手",version:"v1.0",sector:["support","enterprise"],roles:["ai","algo","web"],stack:"JavaScript / Node.js / 文本分类 / Macro-F1",
+    run:"routing-run.zip",mainURL:"demos/routing/index.html?v=1.0",extras:[],
+    pitch:"根据工单文字建议处理队伍。主管可复核低把握工单，确认分派或写明原因后改派。",
+    evidence:"40 条带标注的合成评测工单。关键词规则命中 20 条，候选命中 34 条，Macro-F1 从 0.505 到 0.851。候选 6 条误派中有 3 条被标为建议复核。",
+    features:[["分类建议","区分账务、履约、账号和技术工单，检查模型命中的文字片段。"],["主管复核","对模糊或混合意图确认最终的处理队伍，改派需要理由。"],["对照评测","查看 Macro-F1、混淆矩阵和逐条预测，也可导出报告。"]],
+    proof:{ai:"训练与评测样例分开，先比较基线与候选，再把分数偏低的建议交人工确认。",algo:"在同一标注集按类别计算 F1，保留误判和混淆计数。",web:"在一个工作区处理队列、低把握提示、人工留痕和评测对照。"},
+    note:"遇到一张同时提到付款和登录的工单，先分给谁？",teaser:"从分类器看见的文字片段到主管最后的分派记录。",
+    parts:[["核对两种分类方法","关键词规则与候选分类器对同一批冻结数据分别做预测。"],["保留人工判断","打开混合意图的样例，说明真实请求应由哪队先处理，确认或改派。"],["追查误判","评测页按标签汇总混淆，也可查看个别建议的复核状态。统计限于合成样例。"]]
+  },
   canary:{
     name:"灰度发布决策台",version:"v1.0",sector:["platform","enterprise"],roles:["sre","qa","backend"],stack:"JavaScript / Node.js / 时序数据 / Canvas",
     run:"canary-run.zip",mainURL:"demos/canary/index.html?v=1.0",extras:[],
