@@ -3,6 +3,7 @@
 window.blogGitHub = {
   profile: "https://github.com/fate788",
   repositories: {
+    organizer: "https://github.com/fate788/download-organizer",
     refund: "https://github.com/fate788/partial-refund-workbench",
     ridge: "https://github.com/fate788/ridge-racing",
     meal: "https://github.com/fate788/meal-calorie-android",

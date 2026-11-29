@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src data:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="预览文件去向、处理同名冲突，再撤销本次整理。">
+  <link rel="icon" href="data:,">
+  <style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  font: 15px/1.55 "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  color: #1b3034;
+  background: #f6f3ed;
+  --paper: #f6f3ed;
+  --surface: #fffdf8;
+  --ink: #1b3034;
+  --muted: #586a68;
+  --line: #dfdfd4;
+  --green: #274b46;
+  --amber: #fcbe76;
+}
+html { min-width: 280px; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 12% 0%, #ecebdb 0%, transparent 48%), var(--paper); }
+h1,h2,p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 3px solid #997641; outline-offset: 3px; }
+.frame { width: min(1120px, calc(100% - 64px)); margin: 0 auto; padding: 49px 0 36px; }
+.heading { display: flex; gap: 14px; align-items: center; margin: 0 0 27px; }
+.heading-icon { display: grid; place-items: center; height: 54px; width: 54px; flex-shrink: 0; background: #e8e9db; border: 1px solid #d4dad0; border-radius: 13px; }
+.heading h1 { font-size: clamp(29px, 4vw, 49px); font-weight: 780; line-height: 1.16; letter-spacing: -.045em; }
+.heading p { color: var(--muted); font-size: 14px; margin-top: 5px; }
+.mode { margin-left: auto; border: 1px solid #d1d9c9; border-radius: 99px; padding: 4px 9px; color: #3e5b50; background: #f2f4e9; font-size: 11px; white-space: nowrap; }
+.folder-icon { display: inline-block; position: relative; width: 28px; height: 19px; border-radius: 3px; background: #567d71; flex: 0 0 auto; }
+.folder-icon::before { content: ""; position: absolute; top: -4px; left: 0; width: 12px; height: 5px; border-radius: 3px 3px 0 0; background: inherit; }
+.folder-icon::after { content: ""; position: absolute; inset: 5px 0 0; border-radius: 3px; background: #7b9b87; transform: skew(-5deg); }
+.folder-icon.small { width: 22px; height: 15px; }
+.folder-icon.tiny { width: 15px; height: 11px; }
+.folder-icon.tiny::before { width: 7px; top: -3px; height: 4px; }
+.folder-icon.tiny::after { inset: 4px 0 0; }
+.workspace { overflow: hidden; border: 1px solid #d5dacd; border-radius: 16px; background: var(--surface); box-shadow: 0 17px 35px #3a4c3b12; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; padding: 13px 17px; gap: 10px; color: #f5f3e6; background: linear-gradient(110deg,#273f3d,#213b37); }
+.directory { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.directory small { display: block; color: #c5d3c9; font-size: 11px; line-height: 1.35; }
+.operations,.dialog-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.button { border: 1px solid transparent; border-radius: 7px; min-height: 35px; padding: 5px 11px; white-space: nowrap; font-size: 13px; font-weight: 680; }
+.button.light { background: #f6f5ea; border-color: #dfe2d7; color: #334e46; }
+.toolbar .button.light { background: #354e49; color: #e1e8db; border-color: #6b8073; }
+.button.light:hover:not(:disabled) { background: #e8eddf; }
+.toolbar .button.light:hover:not(:disabled) { background: #466155; }
+.button.primary { color: #331f12; background: var(--amber); }
+.button.primary:hover:not(:disabled) { background: #ffd29f; }
+.body { display: grid; grid-template-columns: 185px minmax(0,1fr); }
+.folders { background: #f1f2e9; padding: 15px 10px; border-right: 1px solid var(--line); }
+.folders h2 { margin: 0 8px 5px; color: #59716a; font-size: 12px; font-weight: 650; }
+.folders button { display: flex; align-items: center; gap: 7px; padding: 7px 8px; width: 100%; min-height: 36px; color: #35544d; text-align: start; background: none; border: 1px solid transparent; border-radius: 6px; font-size: 13px; font-weight: 620; }
+.folders button:hover, .folders button[aria-pressed="true"] { background: #e4ebdc; border-color: #d8e1d3; }
+.folders button span:last-child { margin-left: auto; color: #5c7069; font: 12px ui-monospace,monospace; }
+.files { min-width:0; padding: 15px 17px 11px; }
+.files-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 12px; }
+.files-head h2, dialog h2 { font-size: 18px; }
+.summary { color: #586d62; font-size: 12px; text-align: end; }
+table { width: 100%; text-align: start; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
+th { color: #546c65; font-size: 11px; font-weight: 650; background: #eff0e8; padding: 7px 8px; text-align: start; }
+th:first-child { width: 46%; border-radius: 6px 0 0 6px; }
+th:nth-child(2) { width: 23%; }
+th:last-child { border-radius: 0 6px 6px 0; }
+td { border-bottom: 1px solid #ecece3; padding: 8px; height: 46px; overflow-wrap: anywhere; }
+.type { display: inline-grid; place-items: center; min-width: 29px; min-height: 24px; margin-right: 7px; border-radius: 4px; padding: 2px 3px; background: #e7eadd; color: #425b52; font: 650 8px ui-monospace,monospace; vertical-align: middle; }
+.badge { display: inline-block; padding: 3px 5px; border-radius: 5px; color: #345a4b; background: #e9f1e3; font-size: 11px; line-height: 1.35; font-weight: 650; }
+.badge[data-kind="conflict"] { color: #744713; background: #faecd7; }
+.badge[data-kind="skipped"] { color: #525f5c; background: #f0f0ec; }
+.status { padding-top: 9px; color: #537064; font-size: 12px; }
+.foot { margin: 14px 0 0; color: #586b63; font-size: 12px; }
+dialog { color: var(--ink); background: var(--surface); width: min(410px, calc(100% - 24px)); border: 1px solid #dbddd4; border-radius: 13px; padding: 17px; box-shadow: 0 15px 40px #1a302c40; }
+dialog::backdrop { background: #18261f77; }
+dialog p { margin-top: 7px; color: var(--muted); font-size: 13px; }
+.dialog-actions { margin-top: 14px; justify-content: flex-end; }
+@media (max-width: 660px) {
+  .frame { width: calc(100% - 26px); padding-top: 25px; }
+  .heading { gap: 9px; margin-bottom: 17px; }
+  .heading-icon { width: 40px; height: 40px; }
+  .heading-icon .folder-icon { transform: scale(.78); }
+  .heading p { font-size: 12px; }
+  .heading h1 { font-size: 27px; }
+  .toolbar { padding: 11px; flex-wrap: wrap; }
+  .body { grid-template-columns: minmax(0,1fr); }
+  .folders { display: flex; gap: 4px; border: 0; border-bottom: 1px solid var(--line); padding: 6px 8px; flex-wrap: wrap; }
+  .folders h2 { display: none; }
+  .folders button { width: auto; gap: 4px; padding-inline: 5px; font-size: 12px; }
+  .files { padding: 11px 8px; }
+  .files-head h2 { font-size: 15px; }
+  .summary, td,.button { font-size: 11px; }
+  td,th { padding-inline: 4px; }
+  .type { min-width: 24px; margin-right: 3px; }
+}
+@media (max-width: 380px) {
+  .heading h1 { font-size: 23px; }
+  .heading-icon { display:none; }
+  .mode { padding: 3px 6px; }
+  .type { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  button { transition: background-color .14s ease; }
+}
+
+</style>
+  <script type="module" src="data:text/javascript;base64,Y29uc3QgYnlJZCA9IGlkID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsKY29uc3QgZW50cmllcyA9IFsKICB7IG5hbWU6ICfmtLvliqjpooTnrpcuY3N2JywgdHlwZTogJ0NTVicsIHRhcmdldDogJ+aWh+ahoycsIGtpbmQ6ICdyZWFkeScgfSwKICB7IG5hbWU6ICfotYTmlpnmuIXljZUudHh0JywgdHlwZTogJ1RYVCcsIHRhcmdldDogJ+aWh+ahoycsIGtpbmQ6ICdyZWFkeScgfSwKICB7IG5hbWU6ICfmiqXlkI3pobvnn6UucGRmJywgdHlwZTogJ1BERicsIHRhcmdldDogJ+aWh+ahoycsIGtpbmQ6ICdjb25mbGljdCcgfSwKICB7IG5hbWU6ICfmoKHlm63lpJzmma8ucG5nJywgdHlwZTogJ1BORycsIHRhcmdldDogJ+WbvueJhycsIGtpbmQ6ICdyZWFkeScgfSwKICB7IG5hbWU6ICflj4LogIPotYTmlpkuemlwJywgdHlwZTogJ1pJUCcsIHRhcmdldDogJ+WOi+e8qeWMhScsIGtpbmQ6ICdyZWFkeScgfSwKICB7IG5hbWU6ICfmraPlnKjkuIvovb0uY3Jkb3dubG9hZCcsIHR5cGU6ICdUTVAnLCB0YXJnZXQ6ICcnLCBraW5kOiAnc2tpcHBlZCcgfSwKXTsKY29uc3QgY3VycmVudCA9IHsgZm9sZGVyOiAncm9vdCcsIG9yZ2FuaXplZDogZmFsc2UgfTsKY29uc3QgbGFiZWxzID0geyByZWFkeTogJ+WPr+aVtOeQhicsIGNvbmZsaWN0OiAn5ZCM5ZCN77yM6Lez6L+HJywgc2tpcHBlZDogJ+S4i+i9veS4re+8jOi3s+i/hycsIHN0b3JlZDogJ+W3suW9kuexuycsIGV4aXN0aW5nOiAn5Y6f5pyJ5paH5Lu2JyB9Owpjb25zdCBleGFtcGxlID0geyBuYW1lOiAn5oql5ZCN6aG755+lLnBkZicsIHR5cGU6ICdQREYnLCB0YXJnZXQ6ICfmlofmoaMnLCBraW5kOiAnZXhpc3RpbmcnIH07CgpmdW5jdGlvbiB0ZXh0KHRhZywgdmFsdWUsIG5hbWUpIHsKICBjb25zdCBlbGVtZW50ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCh0YWcpOwogIGlmIChuYW1lKSBlbGVtZW50LmNsYXNzTmFtZSA9IG5hbWU7CiAgZWxlbWVudC50ZXh0Q29udGVudCA9IHZhbHVlOwogIHJldHVybiBlbGVtZW50Owp9CgpmdW5jdGlvbiBhY3R1YWxSb3dzKGZvbGRlcikgewogIGlmIChmb2xkZXIgPT09ICdyb290JykgcmV0dXJuIGVudHJpZXMuZmlsdGVyKHJvdyA9PiAhY3VycmVudC5vcmdhbml6ZWQgfHwgcm93LmtpbmQgIT09ICdyZWFkeScpOwogIGNvbnN0IG1vdmVkID0gY3VycmVudC5vcmdhbml6ZWQgPyBlbnRyaWVzLmZpbHRlcihyb3cgPT4gcm93LmtpbmQgPT09ICdyZWFkeScgJiYgcm93LnRhcmdldCA9PT0gZm9sZGVyKQogICAgLm1hcChyb3cgPT4gKHsgLi4ucm93LCBraW5kOiAnc3RvcmVkJyB9KSkgOiBbXTsKICByZXR1cm4gZm9sZGVyID09PSAn5paH5qGjJyA/IFtleGFtcGxlLCAuLi5tb3ZlZF0gOiBtb3ZlZDsKfQoKZnVuY3Rpb24gcm93Rm9yKGZpbGUpIHsKICBjb25zdCByb3cgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0cicpOwogIGNvbnN0IG5hbWUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCd0ZCcpOwogIGNvbnN0IHN0YXR1cyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3RkJyk7CiAgY29uc3QgYmFkZ2UgPSB0ZXh0KCdzcGFuJywgbGFiZWxzW2ZpbGUua2luZF0sICdiYWRnZScpOwogIGJhZGdlLmRhdGFzZXQua2luZCA9IGZpbGUua2luZDsKICBuYW1lLmFwcGVuZCh0ZXh0KCdzcGFuJywgZmlsZS50eXBlLCAndHlwZScpLCBkb2N1bWVudC5jcmVhdGVUZXh0Tm9kZShmaWxlLm5hbWUpKTsKICBzdGF0dXMuYXBwZW5kKGJhZGdlKTsKICByb3cuYXBwZW5kKG5hbWUsIHRleHQoJ3RkJywgZmlsZS50YXJnZXQgfHwgJ+KAlCcpLCBzdGF0dXMpOwogIHJldHVybiByb3c7Cn0KCmZ1bmN0aW9uIHJlbmRlcihtZXNzYWdlKSB7CiAgY29uc3QgZm9sZGVyID0gY3VycmVudC5mb2xkZXI7CiAgY29uc3Qgcm93cyA9IGFjdHVhbFJvd3MoZm9sZGVyKTsKICBieUlkKCdmaWxlcy10aXRsZScpLnRleHRDb250ZW50ID0gZm9sZGVyID09PSAncm9vdCcgPyAn5paH5Lu26aKE6KeIJyA6IGZvbGRlcjsKICBieUlkKCdkaXJlY3RvcnktcGF0aCcpLnRleHRDb250ZW50ID0gJ+ekuuS+i+ebruW9lSAvIOS4i+i9veaWh+S7ticgKyAoZm9sZGVyID09PSAncm9vdCcgPyAnJyA6ICcgLyAnICsgZm9sZGVyKTsKICBieUlkKCdyb290LWNvdW50JykudGV4dENvbnRlbnQgPSBhY3R1YWxSb3dzKCdyb290JykubGVuZ3RoOwogIGZvciAoY29uc3QgaXRlbSBvZiBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1jb3VudF0nKSkgaXRlbS50ZXh0Q29udGVudCA9IGFjdHVhbFJvd3MoaXRlbS5kYXRhc2V0LmNvdW50KS5sZW5ndGg7CiAgZm9yIChjb25zdCB0YWIgb2YgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtdmlld10nKSkgdGFiLnNldEF0dHJpYnV0ZSgnYXJpYS1wcmVzc2VkJywgU3RyaW5nKGZvbGRlciA9PT0gdGFiLmRhdGFzZXQudmlldykpOwogIGJ5SWQoJ3N1bW1hcnknKS50ZXh0Q29udGVudCA9IGZvbGRlciA9PT0gJ3Jvb3QnID8gY3VycmVudC5vcmdhbml6ZWQgPyAn5bey5pW055CGIDQg6aG5IMK3IOS/neeVmSAyIOmhuScgOiAn5Y+v5pW055CGIDQg6aG5IMK3IOi3s+i/hyAyIOmhuScgOiByb3dzLmxlbmd0aCArICcg5Liq5paH5Lu2JzsKICBieUlkKCdhcHBseScpLmRpc2FibGVkID0gY3VycmVudC5vcmdhbml6ZWQ7CiAgYnlJZCgndW5kbycpLmRpc2FibGVkID0gIWN1cnJlbnQub3JnYW5pemVkOwogIGNvbnN0IGJvZHkgPSBieUlkKCdlbnRyaWVzJyk7CiAgaWYgKHJvd3MubGVuZ3RoKSBib2R5LnJlcGxhY2VDaGlsZHJlbiguLi5yb3dzLm1hcChyb3dGb3IpKTsKICBlbHNlIHsKICAgIGNvbnN0IGJsYW5rID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgndHInKTsKICAgIGNvbnN0IGNlbGwgPSB0ZXh0KCd0ZCcsICfov5nkuKrliIbnsbvnm67lvZXnm67liY3kuLrnqbrjgIInKTsKICAgIGNlbGwuY29sU3BhbiA9IDM7CiAgICBibGFuay5hcHBlbmQoY2VsbCk7CiAgICBib2R5LnJlcGxhY2VDaGlsZHJlbihibGFuayk7CiAgfQogIGlmIChtZXNzYWdlKSBieUlkKCdzdGF0dXMnKS50ZXh0Q29udGVudCA9IG1lc3NhZ2U7Cn0KCmZvciAoY29uc3QgdGFiIG9mIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXZpZXddJykpIHsKICB0YWIuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCAoKSA9PiB7CiAgICBjdXJyZW50LmZvbGRlciA9IHRhYi5kYXRhc2V0LnZpZXc7CiAgICByZW5kZXIoKTsKICB9KTsKfQpjb25zdCBjb25maXJtID0gYnlJZCgnY29uZmlybScpOwpieUlkKCdhcHBseScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgKCkgPT4gewogIGlmICghY3VycmVudC5vcmdhbml6ZWQpIHsKICAgIGNvbmZpcm0ucmV0dXJuVmFsdWUgPSAnJzsKICAgIGNvbmZpcm0uc2hvd01vZGFsKCk7CiAgfQp9KTsKY29uZmlybS5hZGRFdmVudExpc3RlbmVyKCdjbG9zZScsICgpID0+IHsKICBpZiAoY29uZmlybS5yZXR1cm5WYWx1ZSAhPT0gJ2FwcGx5JyB8fCBjdXJyZW50Lm9yZ2FuaXplZCkgcmV0dXJuOwogIGN1cnJlbnQub3JnYW5pemVkID0gdHJ1ZTsKICBjdXJyZW50LmZvbGRlciA9ICdyb290JzsKICByZW5kZXIoJ+W3suWwhiA0IOS4quaWh+S7tuaUvui/m+WvueW6lOebruW9leOAguWPr+S7peaJk+W8gOW3puS+p+ebruW9leafpeeci++8jOS5n+WPr+aSpOmUgOOAgicpOwogIGJ5SWQoJ3VuZG8nKS5mb2N1cygpOwp9KTsKYnlJZCgndW5kbycpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywgKCkgPT4gewogIGN1cnJlbnQub3JnYW5pemVkID0gZmFsc2U7CiAgY3VycmVudC5mb2xkZXIgPSAncm9vdCc7CiAgcmVuZGVyKCflt7LlsIYgNCDkuKrmlofku7bmgaLlpI3liLDljp/kvY3nva7jgILlt7LmnInnmoTlkIzlkI0gUERGIOS/neeVmeOAgicpOwogIGJ5SWQoJ2FwcGx5JykuZm9jdXMoKTsKfSk7CmJ5SWQoJ3Jlc2V0JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCAoKSA9PiB7CiAgY3VycmVudC5vcmdhbml6ZWQgPSBmYWxzZTsKICBjdXJyZW50LmZvbGRlciA9ICdyb290JzsKICByZW5kZXIoJ+ekuuS+i+W3sumHjee9ru+8jOWPr+S7pemHjeaWsOS9k+mqjOOAgicpOwp9KTsKcmVuZGVyKCfmn6XnnIvmlofku7bnmoTljrvlkJHvvIznoa7orqTlkI7lho3mlbTnkIbjgIInKTsK"></script>
+  <title>下载文件整理器</title>
+</head>
+<body>
+  <main class="frame">
+    <header class="heading">
+      <div class="heading-icon" aria-hidden="true"><span class="folder-icon"></span></div>
+      <div><h1>下载文件整理器</h1><p>把课件、图片和压缩包归到各自的文件夹。</p></div>
+      <span class="mode">网页示例</span>
+    </header>
+    <section class="workspace" aria-labelledby="directory-title">
+      <header class="toolbar">
+        <div class="directory">
+          <span class="folder-icon small" aria-hidden="true"></span>
+          <div><strong id="directory-title">下载整理示例</strong><small id="directory-path">示例目录 / 下载文件</small></div>
+        </div>
+        <div class="operations">
+          <button type="button" class="button light" id="reset">重置示例</button>
+          <button type="button" class="button light" id="undo" disabled>撤销整理</button>
+          <button type="button" class="button primary" id="apply">整理 4 项</button>
+        </div>
+      </header>
+      <div class="body">
+        <nav class="folders" aria-label="示例文件夹">
+          <h2>目录</h2>
+          <button type="button" data-view="root" aria-pressed="true"><span class="folder-icon tiny" aria-hidden="true"></span>源目录 <span id="root-count"></span></button>
+          <button type="button" data-view="文档" aria-pressed="false"><span class="folder-icon tiny" aria-hidden="true"></span>文档 <span data-count="文档"></span></button>
+          <button type="button" data-view="图片" aria-pressed="false"><span class="folder-icon tiny" aria-hidden="true"></span>图片 <span data-count="图片"></span></button>
+          <button type="button" data-view="压缩包" aria-pressed="false"><span class="folder-icon tiny" aria-hidden="true"></span>压缩包 <span data-count="压缩包"></span></button>
+        </nav>
+        <section class="files" aria-labelledby="files-title">
+          <header class="files-head">
+            <h2 id="files-title">文件预览</h2>
+            <div id="summary" class="summary"></div>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">文件名</th><th scope="col">目标文件夹</th><th scope="col">状态</th></tr></thead>
+              <tbody id="entries"></tbody>
+            </table>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite">正在显示示例文件。</p>
+        </section>
+      </div>
+    </section>
+    <p class="foot">网页操作只影响示例。Windows 版可整理你选中的实际目录。</p>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-heading">
+    <form method="dialog">
+      <h2 id="confirm-heading">整理示例文件？</h2>
+      <p>4 个文件会移到分类目录。同名文件和正在下载的文件留在原处。</p>
+      <div class="dialog-actions"><button value="cancel" class="button light" autofocus>取消</button><button value="apply" class="button primary">确认整理</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

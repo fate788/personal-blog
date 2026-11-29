@@ -547,7 +547,13 @@
     root.append(tag("p", "pbs-intro", "填入退款样例并提交。发送成功通知后，再试试重发和补发迟到的处理中通知。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund };
+  function organizer(root) {
+    const open = tag("a", "button primary", "试试整理六个文件 ↗");
+    open.href = projects.organizer.mainURL;
+    root.append(tag("p", "pbs-intro", "先看去向，确认整理，再切到分类目录查看结果并撤销。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

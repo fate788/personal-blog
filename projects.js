@@ -1,10 +1,11 @@
 "use strict";
 const roleNames = {backend:"业务后端",web:"Web 前端",mobile:"移动客户端",sre:"运维开发 / SRE",qa:"测试开发",data:"数据工程",ai:"AI 应用",algo:"搜索与推荐算法",security:"应用安全与隐私",iot:"物联网应用开发"};
+roleNames.desktop = "桌面应用开发";
 roleNames.optimization = "运筹优化";
 roleNames.game = "游戏客户端 / 玩法研发";
 const industryNames = {campus:"校园教育",trade:"电商支付",platform:"跨行业运维平台",health:"智慧医疗",logistics:"物流与本地生活",content:"内容推荐",iot:"物联网"};
 const groups = [
-  {id:"product",name:"产品研发",roles:["backend","web","mobile"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
+  {id:"product",name:"产品研发",roles:["backend","web","mobile","desktop"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
   {id:"platform",name:"平台可靠性",roles:["sre","qa"],description:"从灰度发布、故障响应和接口回归，查看指标、验收规则和异常证据。"},
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
   {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
@@ -18,6 +19,16 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 const projects = {
+  organizer:{
+    name:"下载文件整理器",version:"v1.0",sector:["lifestyle"],roles:["desktop","qa"],stack:"Python / Tkinter / SQLite / Windows 文件系统",
+    run:"organizer-run.zip",mainURL:"demos/organizer/index.html",extras:[],
+    pitch:"选一个文件夹，先预览每个文件的去向，再按类型整理。遇到同名保留双方，整理后可以撤销。",
+    evidence:"真实 Windows 文件完成整理与逆序撤销。用文件路径和 SHA-256 对照验证，遇到同名跳过。",
+    features:[["先看去向再移动","只扫描所选目录第一层，显示分类、同名冲突和正在下载的文件。"],["拦住覆盖和旧预览","确认时再核对源文件和目标路径，同名、临时文件、链接与未知类型留在原处。"],["按批次撤销","操作记录存到本机，支持中途中断恢复。原位置被占用时保留双方。"]],
+    proof:{desktop:"原生 Windows 文件选择与桌面交互，按真实路径执行移动，执行前显示去向。",qa:"文件哈希对照验证撤销，覆盖同名、预览过期与中途退出。"},
+    note:"文件移了一半，重开后怎么撤销？",teaser:"把每一次重命名前后的记录写入本机日志。重开核对文件身份，确认已移动的文件，再逐个恢复。",
+    parts:[["预览只读","分类规则取文件扩展名。预览时记录文件身份和计划去向。"],["移动前再检查","源文件变化、同名目标或分类目录异常会留下状态。"],["撤销按本次操作记录","按逆序恢复成功的文件，后来同名的原位置保留并显示冲突。"]]
+  },
   refund:{
     name:"订单部分退款",version:"v1.0",sector:["trade"],roles:["backend","qa","web"],stack:"Node.js / SQLite / HTTP / 测试回调",
     run:"refund-run.zip",mainURL:"demos/refund/index.html",extras:[],
