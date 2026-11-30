@@ -19,15 +19,16 @@ industryNames.enterprise = "企业内部平台";
 industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
+industryNames.productivity = "文档与生产力";
 const projects = {
   clippings:{
-    name:"摘页",version:"v1.0",sector:["lifestyle"],roles:["browser","web"],stack:"Manifest V3 / JavaScript / chrome.storage",
-    run:"clippings-run.zip",mainURL:"demos/clippings/index.html",extras:[],
-    pitch:"阅读网页时选中段落，把原文和出处一起保存。回看时可加笔记、按标签检索或导出 Markdown。",
-    evidence:"浏览器扩展按主动操作读取当前页。相同来源和选区去重，同一页的不同原文可分开保存。",
-    features:[["从原网页摘录","在普通网页选中段落，从右键菜单或工具栏读取原文、标题与来源。"],["按主题整理","在本机保存笔记和标签，按原文、标题或标签搜索。"],["携带出处导出","Markdown 包含正文、原始链接和笔记。"]],
+    name:"摘页",version:"v1.1",sector:["productivity"],roles:["browser","web"],stack:"Manifest V3 / JavaScript / chrome.storage",
+    run:"clippings-run.zip",mainURL:"demos/clippings/index.html?v=1.1",extras:[],
+    pitch:"写技术报告或复核需求时，在原句旁保存引用。引用保留出处，支持回原文核对和导出 Markdown。",
+    evidence:"实际 Chromium 验证原文旁保存引用、重启后查找、回原文和带出处的导出。",
+    features:[["在原句旁保存","开启当前页摘录，选中段落即可在文字旁保存引用。"],["回到原文复核","引用保留原文链接和邻近文字，可尝试定位；也可补充笔记和标签。"],["粘贴到报告","单条可复制 Markdown 引用，多条可按筛选结果一起导出。"]],
     proof:{browser:"使用 Manifest V3 事件、activeTab 临时访问和本机存储，在隔离的真实 Chromium 环境验证。",web:"公开试用可选中示例原文并保存、注释、检索和导出，与扩展共享摘录模型。"},
-    note:"怎样保存一段话，同时留住原始链接？",teaser:"浏览器动作触发选区读取，扩展只保存引用与必要出处，并处理重复摘录。",
+    note:"一条工程引用如何从原文进入报告？",teaser:"以发布验收规则为例，选中原文、保存出处、补写核对笔记，再导出到报告。",
     parts:[["跟着用户动作读取","通过工具栏、右键或快捷键主动捕捉普通网页的内容。"],["出处与笔记分别保存","使用链接和选区判重，同一页其他段落可单独收藏。"],["在浏览器内组织","摘录采用本机存储，随时导出 Markdown。"]]
   },
   organizer:{

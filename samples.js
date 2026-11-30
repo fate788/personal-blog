@@ -556,7 +556,7 @@
   function clippings(root) {
     const open = tag("a", "button primary", "试着保存一段话 ↗");
     open.href = projects.clippings.mainURL;
-    root.append(tag("p", "pbs-intro", "选中练习文章中的一段，再保存。可以补写笔记和标签，并导出 Markdown。"), open);
+    root.append(tag("p", "pbs-intro", "选中一条发布验收规则，点原文旁的「保存引用」。之后在引用详情中定位原文或补写笔记。"), open);
   }
 
   const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings };

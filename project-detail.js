@@ -4,11 +4,11 @@
   const cases = {
     clippings: {
       category:"浏览器扩展 · 阅读与资料收集",audience:"读文档、课程资料和长文章的人",
-      summary:"读到一段值得回看的话，选中后直接留下原文和来源。补上理解，标记主题，或导出到自己的笔记。",
+      summary:"选中技术文档里的验收规则，在原句旁保存引用。复核时回到出处，写报告时复制带原文和笔记的引用。",
       images:["浏览器扩展 · 保存选区","摘录库 · 查看原文和笔记"],
-      process:[["选中要留的原文","在普通网页中选中一段话，通过右键菜单、快捷键或工具栏保存。"],["补上笔记与标签","摘录库可看原网页，补充理解和标签，之后按关键词找回。"],["导出 Markdown","把选中的阅读资料连同出处导出，可在常用笔记工具中编辑。"]],
+      process:[["在网页内摘录","从扩展启用当前页后，选中段落，点原文旁的保存引用。"],["核对原句","保留原网页链接。有上下文的引用可以尝试跳到具体原句，随后填写使用场景和标签。"],["带出处写报告","复制一条 Markdown 引用，或按当前关键词和标签导出多条。"]],
       testTitle:"从原网页到本地笔记",result:"Markdown",unit:"",resultLabel:"选区、来源与备注一起导出",
-      resultText:"从实际网页选中文字，验证扩展接收用户操作并保存。重开后还能搜索，Markdown 包含原始出处。"
+      resultText:"在真实 Chromium 中验证选区旁的按钮、储存结果和返回原文。网页示例可用发布验收片段演练保存、定位、导出。"
     },
     organizer: {
       category:"Windows 桌面 · 本地文件工具",audience:"需要定期整理下载目录的人",
@@ -345,7 +345,7 @@
   }
 
   function productAction(id, p) {
-    if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
+    if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip?v=1.1" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
     if (id === "organizer") return `<a class="pd-product" href="downloads/organizer-run.zip" download>下载 Windows 版<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页示例<span aria-hidden="true">↗</span></a>`;
     if (id === "refund") return `<a class="pd-product" href="${p.mainURL}">体验退款演练<span aria-hidden="true">↗</span></a>`;
     if (id === "ridge") return `<a class="pd-product" href="${p.mainURL}">网页单人练习<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/ridge-run.zip" download>下载双人联机版<span aria-hidden="true">↓</span></a>`;
