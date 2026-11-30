@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    clippings: {
+      category:"浏览器扩展 · 阅读与资料收集",audience:"读文档、课程资料和长文章的人",
+      summary:"读到一段值得回看的话，选中后直接留下原文和来源。补上理解，标记主题，或导出到自己的笔记。",
+      images:["浏览器扩展 · 保存选区","摘录库 · 查看原文和笔记"],
+      process:[["选中要留的原文","在普通网页中选中一段话，通过右键菜单、快捷键或工具栏保存。"],["补上笔记与标签","摘录库可看原网页，补充理解和标签，之后按关键词找回。"],["导出 Markdown","把选中的阅读资料连同出处导出，可在常用笔记工具中编辑。"]],
+      testTitle:"从原网页到本地笔记",result:"Markdown",unit:"",resultLabel:"选区、来源与备注一起导出",
+      resultText:"从实际网页选中文字，验证扩展接收用户操作并保存。重开后还能搜索，Markdown 包含原始出处。"
+    },
     organizer: {
       category:"Windows 桌面 · 本地文件工具",audience:"需要定期整理下载目录的人",
       summary:"先看课件、图片和压缩包会去哪儿，确认后再移动。已有同名文件会跳过。整理后能按本次记录撤销。",
@@ -314,6 +322,7 @@
     if (id === "releaseops") links.push([source(id)+"#file=docs%2Fverified-docker.json", "查看容器验收记录", "真实 HTTP 结果与回退用时"]);
     if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
+    if (id === "clippings") links.push([source(id)+"#file=docs%2Fverified-browser.json", "查看浏览器测试记录", "真实选区、持久化和 Markdown"]);
     if (id === "organizer") links.push([source(id)+"#file=docs%2Fverified-organizer.json", "查看 Windows 验收记录", "真实路径、冲突、撤销与恢复"]);
     if (id === "refund") links.push([source(id)+"#file=docs%2Fverified-refund.json", "查看退款验收记录", "并发限额、去重与资金核对"]);
     if (id === "ridge") links.push([source(id)+"#file=docs%2Fverified-race.json", "查看联机验证记录", "真实双连接与重连"]);
@@ -336,6 +345,7 @@
   }
 
   function productAction(id, p) {
+    if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
     if (id === "organizer") return `<a class="pd-product" href="downloads/organizer-run.zip" download>下载 Windows 版<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页示例<span aria-hidden="true">↗</span></a>`;
     if (id === "refund") return `<a class="pd-product" href="${p.mainURL}">体验退款演练<span aria-hidden="true">↗</span></a>`;
     if (id === "ridge") return `<a class="pd-product" href="${p.mainURL}">网页单人练习<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/ridge-run.zip" download>下载双人联机版<span aria-hidden="true">↓</span></a>`;
@@ -380,7 +390,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>

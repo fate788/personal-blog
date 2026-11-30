@@ -7,7 +7,7 @@ const entries=Object.entries(projects);
 const localPreview=["127.0.0.1","localhost"].includes(location.hostname) && location.port==="8795";
 const source=id=>"source/"+id+"/index.html";
 const zip=id=>"downloads/"+id+"-source.zip";
-const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","nightbend","orangestall","releaseops","inspection","fresh","meal","ridge","refund","organizer"]);
+const standaloneProjects=new Set(["inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","nightbend","orangestall","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings"]);
 const caseLink=id=>standaloneProjects.has(id)?"projects/"+id+"/index.html":"#project/"+id;
 const sampleLink=id=>caseLink(id)+"?view=sample";
 const noteLink=id=>"#note/"+id;
@@ -15,6 +15,7 @@ const codePaths={manual:["engine.py",372],campus:["src/main/java/cn/campus/event
 const deepCode=id=>source(id)+"#"+new URLSearchParams({file:codePaths[id][0],line:codePaths[id][1]});
 const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
 const captions={
+  clippings:["真实扩展操作，阅读网页时保存原文和来源。","摘录库中的原文、来源、笔记与标签可以一起导出。"],
   organizer:["预览课件、图片和压缩包的分类去向，同名文件跳过。","整理完成后查看各分类目录，撤销后文件回到原目录。"],
   refund:["¥304.00 模拟订单的商品退款、余额和渠道状态。","核对模拟渠道成功通知和本地退款账，差额可以追到退款单。"],
   ridge:["真实联机房间，两位车手进入同一条松脊赛道。","两名车手冲线后看到相同的排名与成绩。"],
@@ -65,6 +66,7 @@ codePaths.nightbend = ["game.mjs",153];
 codePaths.orangestall = ["game.mjs",96];
 codePaths.releaseops = ["engine.mjs",38];
 codePaths.inspection = ["app/src/main/java/com/fieldcraft/inspection/InspectionStore.java",209];
+codePaths.clippings = ["extension/lib/model.mjs",83];
 codePaths.organizer = ["organizer.py",367];
 codePaths.refund = ["shared/refund.mjs",103];
 codePaths.ridge = ["shared/race.mjs",149];
@@ -89,6 +91,7 @@ runtime.nightbend = "打开网页即可试玩。下载离线试玩包后解压�
 runtime.orangestall = "打开网页即可试玩。下载离线试玩包后解压，双击 index.html。营业纪录保存在当前浏览器。";
 runtime.releaseops = "公开页在浏览器中演练。完整运行包解压后，用 Node.js 22 或更新版本运行 npm start，可启动真实测试进程。Docker 模式见 README。";
 runtime.inspection = "安装包支持 Android 8.0 及以上。应用含合成巡检数据，离线可录入。完整运行包含本机同步服务与连接说明。";
+runtime.clippings = "公开网页可体验摘录、搜索和导出。Chrome 或 Edge 扩展通过开发人员模式加载解压目录。";
 runtime.organizer = "Windows x64 版解压后双击运行。网页体验操作固定示例。源码支持 Windows 上的 Python 3.12。";
 runtime.refund = "网页免安装演练使用合成订单。本地完整版需要 Node.js 22.16 或更新版本，包含 SQLite 和签名 HTTP 回调。";
 runtime.ridge = "公开网页可单人练习。双人联机需要启动运行包内的房间服务，运行包附有 Windows 启动入口与部署说明。";

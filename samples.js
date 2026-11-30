@@ -553,7 +553,13 @@
     root.append(tag("p", "pbs-intro", "先看去向，确认整理，再切到分类目录查看结果并撤销。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer };
+  function clippings(root) {
+    const open = tag("a", "button primary", "试着保存一段话 ↗");
+    open.href = projects.clippings.mainURL;
+    root.append(tag("p", "pbs-intro", "选中练习文章中的一段，再保存。可以补写笔记和标签，并导出 Markdown。"), open);
+  }
+
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

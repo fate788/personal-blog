@@ -1,11 +1,12 @@
 "use strict";
 const roleNames = {backend:"业务后端",web:"Web 前端",mobile:"移动客户端",sre:"运维开发 / SRE",qa:"测试开发",data:"数据工程",ai:"AI 应用",algo:"搜索与推荐算法",security:"应用安全与隐私",iot:"物联网应用开发"};
+roleNames.browser = "浏览器扩展开发";
 roleNames.desktop = "桌面应用开发";
 roleNames.optimization = "运筹优化";
 roleNames.game = "游戏客户端 / 玩法研发";
 const industryNames = {campus:"校园教育",trade:"电商支付",platform:"跨行业运维平台",health:"智慧医疗",logistics:"物流与本地生活",content:"内容推荐",iot:"物联网"};
 const groups = [
-  {id:"product",name:"产品研发",roles:["backend","web","mobile","desktop"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
+  {id:"product",name:"产品研发",roles:["backend","web","mobile","desktop","browser"],description:"从移动盘点、活动报名和门诊候补，看业务规则怎样落实到现场操作和接口。"},
   {id:"platform",name:"平台可靠性",roles:["sre","qa"],description:"从灰度发布、故障响应和接口回归，查看指标、验收规则和异常证据。"},
   {id:"data",name:"数据工程与物联网",roles:["data","iot"],description:"从账单、行为事件和设备遥测出发，核对指标、异常和原始数据。"},
   {id:"ai",name:"AI 与算法",roles:["ai","algo","optimization"],description:"通过工单分派、带出处检索、搜索排序与排班优化，展示如何验证模型和规则的实际结果。"},
@@ -19,6 +20,16 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 const projects = {
+  clippings:{
+    name:"摘页",version:"v1.0",sector:["lifestyle"],roles:["browser","web"],stack:"Manifest V3 / JavaScript / chrome.storage",
+    run:"clippings-run.zip",mainURL:"demos/clippings/index.html",extras:[],
+    pitch:"阅读网页时选中段落，把原文和出处一起保存。回看时可加笔记、按标签检索或导出 Markdown。",
+    evidence:"浏览器扩展按主动操作读取当前页。相同来源和选区去重，同一页的不同原文可分开保存。",
+    features:[["从原网页摘录","在普通网页选中段落，从右键菜单或工具栏读取原文、标题与来源。"],["按主题整理","在本机保存笔记和标签，按原文、标题或标签搜索。"],["携带出处导出","Markdown 包含正文、原始链接和笔记。"]],
+    proof:{browser:"使用 Manifest V3 事件、activeTab 临时访问和本机存储，在隔离的真实 Chromium 环境验证。",web:"公开试用可选中示例原文并保存、注释、检索和导出，与扩展共享摘录模型。"},
+    note:"怎样保存一段话，同时留住原始链接？",teaser:"浏览器动作触发选区读取，扩展只保存引用与必要出处，并处理重复摘录。",
+    parts:[["跟着用户动作读取","通过工具栏、右键或快捷键主动捕捉普通网页的内容。"],["出处与笔记分别保存","使用链接和选区判重，同一页其他段落可单独收藏。"],["在浏览器内组织","摘录采用本机存储，随时导出 Markdown。"]]
+  },
   organizer:{
     name:"下载文件整理器",version:"v1.0",sector:["lifestyle"],roles:["desktop","qa"],stack:"Python / Tkinter / SQLite / Windows 文件系统",
     run:"organizer-run.zip",mainURL:"demos/organizer/index.html",extras:[],
