@@ -20,7 +20,18 @@ industryNames.commerce = "电商零售";
 industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 industryNames.productivity = "文档与生产力";
+industryNames.manufacturing = "智能制造";
 const projects = {
+  maintenance:{
+    name:"设备点检与维修工单",version:"v1.0",sector:["manufacturing"],roles:["backend","web","qa"],stack:"Node.js / SQLite / JavaScript",
+    run:"maintenance-run.zip",mainURL:"demos/maintenance/index.html?v=1.0",extras:[],
+    pitch:"车间设备读数越限时自动转维修工单。接单、维修和复验落在同一张单上，交班时可回查是哪项读数出了问题。",
+    evidence:"真实 HTTP 与 SQLite 复测同一异常只开一张单。复验未通过退回，随后合格读数关闭工单，历史保留。",
+    features:[["安排设备点检","在台账按设备配置读数上下限，安排有截止时间的任务。"],["超限转交维修","点检结果与工单绑定。重复提交不会多开一张。"],["独立复验","录入复测读数。超限时不能通过，退回后可追溯每次维修尝试。"]],
+    proof:{backend:"同一 SQLite 事务里读取状态、判定角色和状态并保存，验证重复提交及重启后的数据。",qa:"按异常、拒绝越限通过、退回、再维修和关闭来验收整条链路。",web:"操作员按当班任务和工单切换，移动端可查看设备范围并录入读数。"},
+    note:"维修已提交，为什么工单还没关闭？",teaser:"用一台空压机追查初检超限、第一次复验退回和第二次复验通过时各自的读数。",
+    parts:[["追到同一张单","点检编号派生唯一的工单号。同一任务重复提交只复用已有结果。"],["复测写入工单","读数超限不能通过。即使合格，复验员仍可按现场观察填写原因并退回。"],["接回原维修人员","工单退回后保留接单人、初检和复测史，直到独立复验完成。"]]
+  },
   clippings:{
     name:"摘页",version:"v1.1",sector:["productivity"],roles:["browser","web"],stack:"Manifest V3 / JavaScript / chrome.storage",
     run:"clippings-run.zip",mainURL:"demos/clippings/index.html?v=1.1",extras:[],

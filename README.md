@@ -6,6 +6,7 @@
 
 | 作品 | 可以体验的内容 | 独立源码仓库 |
 | --- | --- | --- |
+| 设备点检与维修工单 | [录入点检和处理超限复验](https://fate788.github.io/personal-blog/demos/maintenance/index.html?v=1.0)，核对一次返修和同一工单的两次复测 | [equipment-maintenance](https://github.com/fate788/equipment-maintenance) |
 | 冷链运输追溯台 | [回放车厢温度和运输节点](https://fate788.github.io/personal-blog/demos/coldchain/index.html?v=1.0)，核对连续超温与传感器断报，并保存交接 | [coldchain-trace](https://github.com/fate788/coldchain-trace) |
 | 日志隐私抽检台 | [对照基线和候选规则](https://fate788.github.io/personal-blog/demos/logprivacy/index.html?v=1.0)，逐字段复核漏遮、误遮和导出状态 | [log-privacy-review](https://github.com/fate788/log-privacy-review) |
 | 客服排班工作台 | [按技能和请假安排一周班表](https://fate788.github.io/personal-blog/demos/roster/index.html?v=1.0)，保留已锁定的安排并复核班次缺口 | [support-roster](https://github.com/fate788/support-roster) |

@@ -559,7 +559,12 @@
     root.append(tag("p", "pbs-intro", "选中一条发布验收规则，点原文旁的「保存引用」。之后在引用详情中定位原文或补写笔记。"), open);
   }
 
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings };
+  function maintenance(root) {
+    const open = tag("a", "button primary", "演练空压机超限与复验 ↗");
+    open.href = projects.maintenance.mainURL;
+    root.append(tag("p", "pbs-intro", "选择已超时的螺杆空压机，填入 93 °C。转维修后再分别录入 91 °C 和 78 °C 两次复测。"), open);
+  }
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings, maintenance };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");

@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    maintenance: {
+      category:"智能制造 · 设备维护",audience:"车间点检、设备维修和复验人员",
+      summary:"设备读数异常直接生成维修工单。交班时能从同一张单回查初检、维修经过和复验读数。",
+      images:["当班点检 · 设备范围与待办","维修记录 · 复验退回与复测通过"],
+      process:[["安排点检任务","在设备台账登记设备、读数范围和位置，给计划设截止时间。"],["处理超限工单","点检员填写实测值。超限异常自动转单，维修员接单并写维修结果。"],["复验与关闭","复验员填写独立复测读数。未通过退回，在同一张单上继续处理。"]],
+      testTitle:"空压机第一次复验未通过",result:"93 → 91 → 78",unit:"°C",resultLabel:"初次点检、第一次复测、第二次复测",
+      resultText:"样例范围 65–85 °C。93 °C 生成工单，91 °C 退回维修，78 °C 复验通过后关闭。操作记录随 SQLite 数据保留。"
+    },
     clippings: {
       category:"浏览器扩展 · 阅读与资料收集",audience:"读文档、课程资料和长文章的人",
       summary:"选中技术文档里的验收规则，在原句旁保存引用。复核时回到出处，写报告时复制带原文和笔记的引用。",
@@ -323,6 +331,7 @@
     if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
     if (id === "clippings") links.push([source(id)+"#file=docs%2Fverified-browser.json", "查看浏览器测试记录", "真实选区、持久化和 Markdown"]);
+    if (id === "maintenance") links.push([source(id)+"#file=docs%2Fverified-workflow.json", "查看场景验证", "异常转单、复验退回及重启恢复"]);
     if (id === "organizer") links.push([source(id)+"#file=docs%2Fverified-organizer.json", "查看 Windows 验收记录", "真实路径、冲突、撤销与恢复"]);
     if (id === "refund") links.push([source(id)+"#file=docs%2Fverified-refund.json", "查看退款验收记录", "并发限额、去重与资金核对"]);
     if (id === "ridge") links.push([source(id)+"#file=docs%2Fverified-race.json", "查看联机验证记录", "真实双连接与重连"]);
@@ -346,6 +355,7 @@
 
   function productAction(id, p) {
     if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip?v=1.1" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
+    if (id === "maintenance") return `<a class="pd-product" href="${p.mainURL}">打开设备维护台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/maintenance-run.zip" download>下载本机运行包<span aria-hidden="true">↓</span></a>`;
     if (id === "organizer") return `<a class="pd-product" href="downloads/organizer-run.zip" download>下载 Windows 版<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页示例<span aria-hidden="true">↗</span></a>`;
     if (id === "refund") return `<a class="pd-product" href="${p.mainURL}">体验退款演练<span aria-hidden="true">↗</span></a>`;
     if (id === "ridge") return `<a class="pd-product" href="${p.mainURL}">网页单人练习<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/ridge-run.zip" download>下载双人联机版<span aria-hidden="true">↓</span></a>`;
@@ -390,7 +400,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings","maintenance"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
