@@ -1,12 +1,17 @@
 # 李子衡的个人博客
 
-[访问作品博客](https://fate788.github.io/personal-blog/) · [五分钟作品演示](https://fate788.github.io/personal-blog/tour/index.html) · [AI 共创](https://fate788.github.io/personal-blog/ai/index.html)
+[访问作品博客](https://fate788.github.io/personal-blog/) · [五分钟作品演示](https://fate788.github.io/personal-blog/tour/index.html)
 
 你好，我是李子衡，一名计算机专业学生。这里收录了我的开发作品和技术文章。每个项目都有截图、可操作的样例，以及对应的实现代码。[我的 GitHub 主页](https://github.com/fate788)
 
 | 作品 | 可以体验的内容 | 独立源码仓库 |
 | --- | --- | --- |
-| 共享车辆调度回放 | [AI 调度试算](https://fate788.github.io/personal-blog/demos/bikereplay-ai/index.html?v=1.1)，从运营要求核对候选限制，点回地图查看对应站点 | [bike-rebalance-replay](https://github.com/fate788/bike-rebalance-replay) |
+| 共享车辆调度回放 | [试算并生成交接单](https://fate788.github.io/personal-blog/demos/bikereplay-ai/index.html?v=1.2)，从限制取舍核对取送站、时间及车辆数 | [bike-rebalance-replay](https://github.com/fate788/bike-rebalance-replay) |
+| 摘页 | [在原文旁保存引用](https://fate788.github.io/personal-blog/demos/clippings/index.html?v=1.1)，重开查找和导出 | [page-clippings](https://github.com/fate788/page-clippings) |
+| 下载文件整理器 | [预览整理及撤销](https://fate788.github.io/personal-blog/projects/organizer/index.html)，可下载本机 Windows 版 | [download-organizer](https://github.com/fate788/download-organizer) |
+| 订单部分退款 | [复跑部分退款案例](https://fate788.github.io/personal-blog/projects/refund/index.html)，核对重复回调和退款差额 | [partial-refund-workbench](https://github.com/fate788/partial-refund-workbench) |
+| 山脊竞速 | [网页练习与双人运行包](https://fate788.github.io/personal-blog/projects/ridge/index.html)，本机验证重连与同一结算 | [ridge-racing](https://github.com/fate788/ridge-racing) |
+| 一餐热量 | [体验克重估算与包装换算](https://fate788.github.io/personal-blog/projects/meal/index.html)，可下载 Android APK | [meal-calorie-android](https://github.com/fate788/meal-calorie-android) |
 | 设备点检与维修工单 | [录入点检和处理超限复验](https://fate788.github.io/personal-blog/demos/maintenance/index.html?v=1.0)，核对一次返修和同一工单的两次复测 | [equipment-maintenance](https://github.com/fate788/equipment-maintenance) |
 | 冷链运输追溯台 | [回放车厢温度和运输节点](https://fate788.github.io/personal-blog/demos/coldchain/index.html?v=1.0)，核对连续超温与传感器断报，并保存交接 | [coldchain-trace](https://github.com/fate788/coldchain-trace) |
 | 日志隐私抽检台 | [对照基线和候选规则](https://fate788.github.io/personal-blog/demos/logprivacy/index.html?v=1.0)，逐字段复核漏遮、误遮和导出状态 | [log-privacy-review](https://github.com/fate788/log-privacy-review) |
@@ -30,9 +35,9 @@
 | 需求审查工作台 | 从需求原句跟踪问题复核、验收条件与交付依据 | [requirements-review-workbench](https://github.com/fate788/requirements-review-workbench) |
 | 手册检索室 | [打开支持工作台](https://fate788.github.io/personal-blog/demos/manual/)，一键试查带出处的答复，也可导入自己的手册，发布修订并用条款结案 | [manual-search](https://github.com/fate788/manual-search) |
 | 校园场务 | [免登录体验发布、报名与签到](https://fate788.github.io/personal-blog/demos/campus-quick/index.html)，在两端核对同一条到场记录 | [campus-events](https://github.com/fate788/campus-events) |
-| 双账核对工作台 | 核对两份样例账单，查看原始行并填写复核意见 | [ledger-reconciliation](https://github.com/fate788/ledger-reconciliation) |
-| 故障响应工作台 | 跟随一次任务积压演练，回看告警和恢复记录 | [incident-response](https://github.com/fate788/incident-response) |
-| 门诊候补与改约工作台 | 释放虚构号源，观察到期递补，再为停诊场次的预约安排新时段 | [clinic-scheduling](https://github.com/fate788/clinic-scheduling) |
+| 双账核对工作台 | [核对两份样例账单](https://fate788.github.io/personal-blog/index.html#project/ledger?view=sample)，查看原始行并填写复核意见 | [ledger-reconciliation](https://github.com/fate788/ledger-reconciliation) |
+| 故障响应工作台 | [跟随一次任务积压演练](https://fate788.github.io/personal-blog/index.html#project/incident?view=sample)，回看告警和恢复记录 | [incident-response](https://github.com/fate788/incident-response) |
+| 门诊候补与改约工作台 | [体验虚构号源候补](https://fate788.github.io/personal-blog/index.html#project/clinic?view=sample)，观察到期递补和停诊改约 | [clinic-scheduling](https://github.com/fate788/clinic-scheduling) |
 
 ## 打开博客
 

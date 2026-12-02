@@ -1,23 +1,44 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 
 const site = fileURLToPath(new URL("../", import.meta.url));
-const projects = ["campus", "ledger", "incident", "clinic", "manual", "review", "access", "funnel", "inventory", "searchlab", "apiregression", "coldchain", "logprivacy", "roster", "lineage", "a11y", "canary", "routing", "beacon", "tideline", "nightbend", "orangestall", "releaseops", "inspection", "fresh", "maintenance", "bikereplay"];
+const read = file => readFileSync(path.join(site, file), "utf8");
+const catalog = runInNewContext(read("projects.js") + "\nprojects");
+const { repositories } = runInNewContext(read("github-links.js") + "\nwindow.blogGitHub", { window: {} });
+const projects = Object.keys(catalog);
+assert.deepEqual(projects.toSorted(), Object.keys(repositories).filter(key => key !== "blog").toSorted(),
+  "The catalog and public source links must cover the same projects");
 const inventoryDemo = "demos/inventory";
-const pages = [
-  "index.html", "projects/inventory/index.html", "projects/searchlab/index.html", "projects/apiregression/index.html", "projects/coldchain/index.html", "projects/logprivacy/index.html", "projects/roster/index.html", "projects/lineage/index.html", "projects/a11y/index.html", "projects/canary/index.html", "projects/routing/index.html", "projects/beacon/index.html",
-  ...projects.map(key => `source/${key}/index.html`), inventoryDemo + "/index.html", "demos/searchlab/index.html", "demos/apiregression/index.html", "demos/coldchain/index.html", "demos/logprivacy/index.html", "demos/roster/index.html", "demos/lineage/index.html", "demos/a11y/index.html", "demos/canary/index.html", "demos/routing/index.html", "demos/beacon/index.html",
-  "projects/tideline/index.html", "demos/tideline/index.html",
-  "tour/index.html", "demos/campus-quick/index.html", "ai/index.html", "demos/bikereplay-ai/index.html",
-  ...["nightbend", "orangestall", "releaseops", "inspection", "fresh", "maintenance", "bikereplay"].flatMap(key => [`projects/${key}/index.html`, `demos/${key}/index.html`]),
-];
-assert(statSync(path.join(site, "demos/review/index.html")).isFile(), "Missing requirements review demo");
-assert(statSync(path.join(site, "demos/manual/index.html")).isFile(), "Missing support workspace demo");
-assert(statSync(path.join(site, "demos/access/index.html")).isFile(), "Missing temporary access demo");
-assert(statSync(path.join(site, "demos/funnel/index.html")).isFile(), "Missing product funnel demo");
+function htmlFiles(directory) {
+  return readdirSync(path.join(site, directory), { withFileTypes: true }).flatMap(entry => {
+    const member = path.join(directory, entry.name);
+    return entry.isDirectory() ? htmlFiles(member) : entry.isFile() && entry.name.endsWith(".html") ? [member] : [];
+  });
+}
+const pages = ["index.html", ...["projects", "demos", "source", "tour", "ai"].flatMap(htmlFiles)];
+
+function relativeFile(root, href) {
+  const raw = decodeURIComponent(href.split(/[?#]/u, 1)[0]);
+  const target = path.resolve(root, raw);
+  const relative = path.relative(site, target);
+  if (path.isAbsolute(relative) || relative.split(path.sep)[0] === "..") return false;
+  return existsSync(target) && statSync(target).isFile();
+}
+
+for (const [id, project] of Object.entries(catalog)) {
+  assert(/^https:\/\/github\.com\/fate788\/[\w-]+$/u.test(repositories[id]), `${id} has no project repository`);
+  assert(relativeFile(site, `source/${id}/index.html`), `${id} has no online source page`);
+  assert(project.run === `${id}-run.zip`, `${id} has a mismatched runtime package`);
+  const runtime = /^http:\/\/127\.0\.0\.1:\d+\//u.test(project.mainURL);
+  assert(runtime || relativeFile(site, project.mainURL), `${id} references a missing primary demo`);
+  for (const alternative of [project.aiURL, project.evaluationURL].filter(Boolean)) {
+    assert(relativeFile(site, alternative), `${id} references a missing alternate demo`);
+  }
+}
 const dockPhoto = readFileSync(path.join(site, "demos/coldchain/media/cold-dock.webp"));
 assert.equal(dockPhoto.subarray(8, 12).toString("ascii"), "WEBP", "Missing cold-chain loading dock photo");
 const readingRoom = readFileSync(path.join(site, "demos/a11y/media/reading-room.webp"));
@@ -41,15 +62,14 @@ for (const image of ["hero-red", "department-desk", "department-input", "departm
   assert.equal(photo.subarray(8, 12).toString("ascii"), "WEBP", `Invalid shop photo ${image}`);
 }
 for (const page of pages) {
-  const html = readFileSync(path.join(site, page), "utf8");
+  const html = read(page).replace(/<(script|style)\b([^>]*)>[\s\S]*?<\/\1\s*>/giu, "<$1$2>");
   const baseTag = html.match(/<base href="([^"]+)">/);
   const pageDirectory = path.dirname(path.join(site, page));
   const root = baseTag ? path.dirname(path.resolve(pageDirectory, baseTag[1])) : pageDirectory;
   if (baseTag) assert(statSync(path.resolve(pageDirectory, baseTag[1])).isFile(), `${page} references a missing base file`);
   for (const [, url] of html.replace(baseTag?.[0] || "", "").matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     if (/^(?:[a-z]+:|#)/i.test(url)) continue;
-    const target = path.resolve(root, url.split(/[?#]/, 1)[0]);
-    assert(statSync(target).isFile(), `${page} references a missing file: ${url}`);
+    assert(relativeFile(root, url), `${page} references a missing file: ${url}`);
   }
 }
 for (const key of projects) {
@@ -61,7 +81,7 @@ for (const key of projects) {
     assert(statSync(path.join(site, "images", `${key}-${image}.webp`)).size > 0);
   }
 }
-for (const key of ["inspection", "fresh"]) {
+for (const key of ["inspection", "fresh", "meal"]) {
   const apk = readFileSync(path.join(site, "downloads", `${key}.apk`));
   assert.equal(apk.readUInt32LE(0), 0x04034b50, `Invalid Android APK archive for ${key}`);
   assert(apk.includes(Buffer.from("AndroidManifest.xml")) && apk.includes(Buffer.from("classes.dex")));
@@ -70,4 +90,4 @@ const scripts = readdirSync(site).filter(file => file.endsWith(".js")).concat("s
 for (const script of scripts) {
   execFileSync(process.execPath, ["--check", path.join(site, script)], { stdio: "inherit" });
 }
-console.log(`Checked ${pages.length} pages, ${scripts.length} scripts and all project downloads and images.`);
+console.log(`Checked ${projects.length} projects, ${pages.length} pages, ${scripts.length} scripts and all project downloads and images.`);
