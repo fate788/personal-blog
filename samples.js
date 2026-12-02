@@ -568,9 +568,9 @@
     root.append(tag("p", "pbs-intro", "选择已超时的螺杆空压机，填入 93 °C。转维修后再分别录入 91 °C 和 78 °C 两次复测。"), open);
   }
   function bikereplay(root) {
-    const open = tag("a", "button primary", "回放理工大学站 ↗");
-    open.href = projects.bikereplay.mainURL;
-    root.append(tag("p", "pbs-intro", "早高峰选择理工大学站。将时间拖到 07:40，切换不调度和候选调度，比较同一分钟有几辆车。"), open);
+    const open = tag("a", "button primary", "试算理工大学站 ↗");
+    open.href = projects.bikereplay.aiURL;
+    root.append(tag("p", "pbs-intro", "体验同一套调度要求下为什么 4 公里档符合限制，12 公里档被淘汰。"), open);
   }
   const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings, maintenance, bikereplay };
   window.mountProjectSample = function (element, projectId) {

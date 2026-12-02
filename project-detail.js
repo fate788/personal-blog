@@ -3,12 +3,12 @@
 
   const cases = {
     bikereplay: {
-      category:"城市出行 · 调度算法",audience:"共享单车运营、数据分析与前端研发人员",
-      summary:"给两种方案相同的通勤需求。选站点、拖动时间轴，核对缺车、满桩、调度里程和车辆去向。",
-      images:["早高峰地图 · 同一批需求对照","站点回放 · 缺车与满桩记录"],
-      process:[["选早晚高峰","同一班次共用一批合成借车需求和起始车辆。"],["停在缺车的那一分钟","地图点站点，比较两种方案下的库存和还车事件。"],["再看多跑了多少路","改变里程预算。查车队取送记录，并验证全网的车辆数守恒。"]],
-      testTitle:"12 公里预算下的早高峰",result:"108 → 76",unit:"次",resultLabel:"缺车失败次数",
-      resultText:"281 次合成请求。调度行驶约 11.75 公里，缺车减少 32 次，满桩还车受阻由 58 增至 73 次。"
+      category:"城市出行 · AI 应用与调度算法",audience:"共享单车运营、数据分析与前端研发人员",
+      summary:"描述重点站和调度限制，检查识别条件。用同一批骑行请求试算各档预算，点进地图核对结果。",
+      images:["调度试算 · 条件与候选对照","站点回放 · 缺车与满桩记录"],
+      process:[["核对运营要求","使用预设条件，或在本机模型版输入一道调度要求。"],["试算并比较限制","核对里程、满桩和重点站减缺目标。违规时可以查看具体项。"],["回到出问题的地点","打开候选对应的时间和站点，核对缺车、满桩和车辆去向。"]],
+      testTitle:"理工大学站优先，满桩最多增加 5 次",result:"25 → 14",unit:"次",resultLabel:"4 公里档的重点站缺车次数",
+      resultText:"4 公里档试算行驶 3.74 公里，全网满桩从 58 次降至 57 次。12 公里档满桩为 73 次，超过 63 次上限。"
     },
     maintenance: {
       category:"智能制造 · 设备维护",audience:"车间点检、设备维修和复验人员",
@@ -341,6 +341,7 @@
     if (id === "clippings") links.push([source(id)+"#file=docs%2Fverified-browser.json", "查看浏览器测试记录", "真实选区、持久化和 Markdown"]);
     if (id === "maintenance") links.push([source(id)+"#file=docs%2Fverified-workflow.json", "查看场景验证", "异常转单、复验退回及重启恢复"]);
     if (id === "bikereplay") links.push([source(id)+"#file=docs%2Fverified-replay.json", "查看回放验收", "同一组需求、双场景和车辆守恒"]);
+    if (id === "bikereplay") links.push([source(id)+"#file=docs%2Fverified-plan.json", "查看模型与试算验收", "识别条件、超限淘汰和地图定位"], ["ai/index.html#dispatch", "阅读 AI 共创记录", "需求、版本与验收"]);
     if (id === "organizer") links.push([source(id)+"#file=docs%2Fverified-organizer.json", "查看 Windows 验收记录", "真实路径、冲突、撤销与恢复"]);
     if (id === "refund") links.push([source(id)+"#file=docs%2Fverified-refund.json", "查看退款验收记录", "并发限额、去重与资金核对"]);
     if (id === "ridge") links.push([source(id)+"#file=docs%2Fverified-race.json", "查看联机验证记录", "真实双连接与重连"]);
@@ -363,7 +364,7 @@
   }
 
   function productAction(id, p) {
-    if (id === "bikereplay") return `<a class="pd-product" href="${p.mainURL}">打开调度回放<span aria-hidden="true">↗</span></a>`;
+    if (id === "bikereplay") return `<a class="pd-product" href="${p.aiURL}">打开 AI 调度试算<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}">查看回放地图<span aria-hidden="true">↗</span></a>`;
     if (id === "campus") return `<a class="pd-product" href="${p.mainURL}">打开免登录体验<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/campus-run.zip" download>下载完整双端<span aria-hidden="true">↓</span></a>`;
     if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip?v=1.1" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
     if (id === "maintenance") return `<a class="pd-product" href="${p.mainURL}">打开设备维护台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/maintenance-run.zip" download>下载本机运行包<span aria-hidden="true">↓</span></a>`;

@@ -15,7 +15,7 @@ const codePaths={manual:["engine.py",372],campus:["src/main/java/cn/campus/event
 const deepCode=id=>source(id)+"#"+new URLSearchParams({file:codePaths[id][0],line:codePaths[id][1]});
 const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
 const captions={
-  bikereplay:["早高峰同一批通勤需求下，可对照缺车、满桩还车和调度里程。","点选站点，按分钟检查骑行、调度和库存的变化。"],
+  bikereplay:["核对自然语言要求对应的条件，比较符合限制与超限的候选。","点选站点，按分钟检查骑行、调度和库存。"],
   maintenance:["当班任务、设备位置和读数范围。选择螺杆空压机即可录入现场温度。","同一工单保留初检异常、两次维修和独立复验记录。"],
   clippings:["真实扩展操作，在原句旁点保存引用。","引用库里可查看出处、填写复核笔记和复制 Markdown。"],
   organizer:["预览课件、图片和压缩包的分类去向，同名文件跳过。","整理完成后查看各分类目录，撤销后文件回到原目录。"],
@@ -70,7 +70,7 @@ codePaths.releaseops = ["engine.mjs",38];
 codePaths.inspection = ["app/src/main/java/com/fieldcraft/inspection/InspectionStore.java",209];
 codePaths.clippings = ["extension/lib/model.mjs",100];
 codePaths.maintenance = ["src/domain.mjs",114];
-codePaths.bikereplay = ["src/simulator.mjs",171];
+codePaths.bikereplay = ["src/planning.mjs",71];
 codePaths.organizer = ["organizer.py",367];
 codePaths.refund = ["shared/refund.mjs",103];
 codePaths.ridge = ["shared/race.mjs",149];
@@ -97,7 +97,7 @@ runtime.releaseops = "公开页在浏览器中演练。完整运行包解压后�
 runtime.inspection = "安装包支持 Android 8.0 及以上。应用含合成巡检数据，离线可录入。完整运行包含本机同步服务与连接说明。";
 runtime.clippings = "网页试用包含发布验收示例，可体验保存原文、定位和导出。要在自己的网页上使用，请在 Chrome 或 Edge 加载扩展。";
 runtime.maintenance = "在线演练含示例设备与工单。Node.js 22.16 或以上可运行本机 SQLite 服务，录入自己的设备和点检计划。";
-runtime.bikereplay = "网页和下载的独立 HTML 使用同一回放引擎。样例基于固定种子，可离线运行。";
+runtime.bikereplay = "公开版与离线包可试算预设案例或修改条件。连接本机模型服务后可输入自己的运营指令。";
 runtime.campus = "免登录体验在本浏览器独立保存样例。完整服务需要 Java 17 或以上，下载解压后运行 start-review.cmd，默认端口 8768。";
 runtime.organizer = "Windows x64 版解压后双击运行。网页体验操作固定示例。源码支持 Windows 上的 Python 3.12。";
 runtime.refund = "网页免安装演练使用合成订单。本地完整版需要 Node.js 22.16 或更新版本，包含 SQLite 和签名 HTTP 回调。";
@@ -139,7 +139,7 @@ function personalHome(){
   const articles=entries.slice(0,4).map(([id,p])=>'<li><a href="'+noteLink(id)+'"><span>'+p.name+'</span><strong>'+p.note+'</strong><i aria-hidden="true">↗</i></a></li>').join("");
   host.innerHTML='<div class="personal-intro"><header class="personal-bio"><h1>李子衡的个人博客</h1>'+
     '<p>你好，我是李子衡，一名计算机专业学生。这里收录了我的开发作品和技术文章。</p>'+
-    '<div class="bio-actions">'+button("tour/index.html","五分钟作品演示",true)+textLink("#projects","查看我的作品")+'</div></header>'+
+    '<div class="bio-actions">'+button("tour/index.html","五分钟作品演示",true)+textLink("ai/index.html","AI 共创")+'</div></header>'+
     '<aside class="personal-reading" aria-labelledby="home-reading-title"><div class="reading-head"><h2 id="home-reading-title">文章选读</h2>'+textLink("#notes","全部文章")+'</div><ul>'+articles+'</ul></aside></div>'+
     '<section class="personal-projects"><div class="section-head"><h2>我的作品</h2>'+textLink("#projects","按方向浏览")+'</div>'+
     '<div class="cards">'+entries.map(([id,p])=>card(id,p)).join("")+'</div></section>';

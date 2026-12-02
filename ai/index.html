@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171e23">
+  <meta name="description" content="李子衡与 AI 的产品共创记录。查看需求怎样变成可操作、可验收的功能。">
+  <title>AI 共创 · 李子衡的个人博客</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../tour/style.css?v=1">
+  <style>
+    .studio-intro { border-bottom: 1px solid var(--line); padding: 35px 0 28px; }
+    .studio-intro p { max-width: 56ch; color: var(--soft); margin-block: 14px 20px; }
+    .chapters { display: grid; gap: 18px; padding-block: 26px; }
+    .record { background: var(--white); border: 1px solid var(--line); padding: clamp(16px, 3vw, 32px); border-radius: 6px; }
+    .record header { display: flex; justify-content: space-between; gap: 16px; align-items: end; flex-wrap: wrap; }
+    .record h2 { margin-top: 5px; }
+    .record img { width: 100%; max-height: 360px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 4px; }
+    .record figure { min-width: 0; }
+    .record figcaption { margin-top: 5px; }
+    .story-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(15px, 2.5vw, 32px); margin-block: 17px; align-items: start; }
+    .decisions { margin: 0; }
+    .decisions div { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px; }
+    .decisions div:last-child { border: 0; margin-bottom: 0; padding-bottom: 0; }
+    .decisions dt { color: var(--accent); font-size: .86rem; font-weight: 700; }
+    .decisions dd { margin: 2px 0 0; }
+    .record-links { font-size: .89rem; display: flex; flex-wrap: wrap; gap: 9px 18px; }
+    @media(max-width:720px){ .story-grid { grid-template-columns: 1fr; } .record figure { margin-block-start: 3px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="../index.html" class="signature"><span aria-hidden="true"></span><b>李子衡</b><small>个人博客</small></a>
+    <nav aria-label="博客入口"><a href="../index.html#projects">全部作品</a><a href="../tour/index.html">五分钟演示</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <header class="studio-intro"><h1>AI 共创</h1><p>我提出要解决的问题和愿意接受的结果，AI 协助设计、实现和测试。这里保留每次改动的理由、实屏与验收过程。</p><a class="button primary" href="#dispatch">查看调度试算 ↓</a></header>
+    <div class="chapters">
+      <article id="dispatch" class="record" aria-labelledby="dispatch-title">
+        <header><div><p class="time">共享车辆调度回放 · v1.1</p><h2 id="dispatch-title">一句运营要求，怎样变成可验收的方案？</h2></div><a class="button primary" href="../demos/bikereplay-ai/index.html?v=1.1">打开 AI 调度试算 ↗</a></header>
+        <div class="story-grid">
+          <dl class="decisions">
+            <div><dt>共创需求</dt><dd>在现有调度回放上展示能用 AI 解决实际问题。确认先做自然语言描述、按条件试算和回到地图核对。</dd></div>
+            <div><dt>实现过程</dt><dd>模型把指令拆成早晚高峰、重点站、里程及满桩限制。用户核对条件后，由仿真引擎试算并逐条校验。</dd></div>
+            <div><dt>测试后修订</dt><dd>首轮小模型把示例里的上限带进了缺项指令，固定 12 条通过 3 条。加上原文核对后通过 7 条，换用 Qwen3-4B 后通过全部 12 条。</dd></div>
+            <div><dt>验收记录</dt><dd>早高峰样例中，4 公里档满足限制。12 公里档虽让全网更少缺车，却因满桩次数超限被淘汰。两档都可以打开地图回查。</dd></div>
+          </dl>
+          <figure><img src="../images/bikereplay-ai-main.webp" width="1120" height="680" alt="调度试算的确认条件、候选方案及限制核对表"><figcaption>公开页使用预设案例与真实仿真。输入自己的指令可使用本机接模型版。</figcaption></figure>
+        </div>
+        <div class="record-links"><a href="../projects/bikereplay/index.html">作品说明</a><a href="../source/bikereplay/index.html#file=docs%2Fverified-plan.json">试算与模型验收</a><a href="https://github.com/fate788/bike-rebalance-replay#readme">GitHub 与本机运行说明 ↗</a></div>
+      </article>
+      <article id="clippings" class="record" aria-labelledby="clippings-title">
+        <header><div><p class="time">摘页 · v1.0 → v1.1</p><h2 id="clippings-title">把保存按钮挪到原文旁</h2></div><a class="button primary" href="../demos/clippings/index.html?v=1.1">打开摘页体验 ↗</a></header>
+        <div class="story-grid">
+          <dl class="decisions">
+            <div><dt>用户反馈</dt><dd>阅读时就想在原文里选中并保存文字。旧版要从扩展弹窗或菜单进入，读文章时操作不够直接。</dd></div>
+            <div><dt>协作实现</dt><dd>我提出原文内保存的需求，AI 实现选区旁的浮动按钮和出处定位。摘录仍保留笔记、标签与 Markdown 导出。</dd></div>
+            <div><dt>验收记录</dt><dd>用独立的 Chromium 环境验证只有主动点击才保存，同段重复选择只收一条。重开浏览器后仍能查到并跳回原文。</dd></div>
+          </dl>
+          <figure><img src="../images/clippings-main.webp?v=v1.1" width="1200" height="700" alt="真实网页中的文字选区及摘页保存引用按钮" loading="lazy"><figcaption>浏览器实屏 · 选中文字即可看到保存引用按钮</figcaption></figure>
+        </div>
+        <div class="record-links"><a href="../projects/clippings/index.html">作品说明</a><a href="https://github.com/fate788/page-clippings/commit/477fde2">查看改动提交 ↗</a><a href="../source/clippings/index.html#file=docs%2Fverified-browser.json">查看浏览器验收</a></div>
+      </article>
+    </div>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="../index.html">李子衡的个人博客</a><a href="../index.html#projects">浏览全部作品 →</a></div></footer>
+</body>
+</html>

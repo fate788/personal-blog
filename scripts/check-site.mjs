@@ -11,7 +11,7 @@ const pages = [
   "index.html", "projects/inventory/index.html", "projects/searchlab/index.html", "projects/apiregression/index.html", "projects/coldchain/index.html", "projects/logprivacy/index.html", "projects/roster/index.html", "projects/lineage/index.html", "projects/a11y/index.html", "projects/canary/index.html", "projects/routing/index.html", "projects/beacon/index.html",
   ...projects.map(key => `source/${key}/index.html`), inventoryDemo + "/index.html", "demos/searchlab/index.html", "demos/apiregression/index.html", "demos/coldchain/index.html", "demos/logprivacy/index.html", "demos/roster/index.html", "demos/lineage/index.html", "demos/a11y/index.html", "demos/canary/index.html", "demos/routing/index.html", "demos/beacon/index.html",
   "projects/tideline/index.html", "demos/tideline/index.html",
-  "tour/index.html", "demos/campus-quick/index.html",
+  "tour/index.html", "demos/campus-quick/index.html", "ai/index.html", "demos/bikereplay-ai/index.html",
   ...["nightbend", "orangestall", "releaseops", "inspection", "fresh", "maintenance", "bikereplay"].flatMap(key => [`projects/${key}/index.html`, `demos/${key}/index.html`]),
 ];
 assert(statSync(path.join(site, "demos/review/index.html")).isFile(), "Missing requirements review demo");
