@@ -375,7 +375,7 @@ const projects = {
     stack:"Java 17 / Spring Boot / JDBC", run:"campus-run.zip",
     pitch:"组织者发布活动，学生用手机报名、扫码签到，双方可核对到场名单。",
     evidence:"24 个测试账号同时争 8 席，最终确认 8 席。",
-    mainURL:"demos/campus-quick/index.html?v=1.0", extras:[["活动发布端","http://127.0.0.1:8768/organizer.html?rev=0.12#organizer/new"],["同实例学生端","http://127.0.0.1:8768/?rev=0.12#events"]],
+    mainURL:"demos/campus-quick/index.html?v=1.1", extras:[["活动发布端","http://127.0.0.1:8768/organizer.html?rev=0.12#organizer/new"],["同实例学生端","http://127.0.0.1:8768/?rev=0.12#events"]],
     features:[["双端发布与报名","组织者设置容量、活动时长及签到时段。学生登录报名，取消后名额可再次使用。"],["现场签到与核对","组织者生成现场二维码和签到码，学生提交后更新到场状态，名单可导出。"]],
     proof:{backend:"活动行加锁后，在同一事务内检查容量并写入报名。相同账号 12 次并发报名最终只占一席。",web:"同学端适配手机，发布端提供草稿、可选模板与首次使用指引。",qa:"同一套 14 项 HTTP 集成测试分别在 H2 和 MySQL 验证，可作为业务回归实践。"},
     note:"最后一个报名名额，应该由谁决定？", teaser:"从数据库事务解释，为什么两个同时到达的请求不会占走同一席。",

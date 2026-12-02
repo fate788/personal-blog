@@ -37,7 +37,7 @@
       } catch {
         storageAvailable = false;
         text("storage-note", "浏览器存储不可用。本次练习会在关闭页面后清空。");
-        document.querySelector(".isolation").textContent = "独立演练 · 仅本次打开有效";
+        text("practice-status", "独立演练 · 仅本次打开有效");
       }
     }
   }
@@ -356,5 +356,8 @@
   state = read();
   save(state);
   render();
+  if (storageAvailable) text("practice-status", "独立演练 · 操作保存在当前浏览器");
+  for (const section of document.querySelectorAll("#workspace [inert]")) section.inert = false;
+  element("show-reset").disabled = false;
   setInterval(renderClock, 500);
 })();

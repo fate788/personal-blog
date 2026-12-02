@@ -8,7 +8,7 @@
   <title>校园场务 · 免登录体验</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=1.1" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">跳到工作台</a>
@@ -18,6 +18,7 @@
       <a href="../../index.html#project/campus" class="text-link">校园场务作品页 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+  <noscript><p class="frame notice">启用 JavaScript 后即可体验发布、报名与签到。</p></noscript>
   <main class="frame" id="workspace">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
@@ -32,14 +33,14 @@
       <img src="venue.webp" alt="" width="1440" height="960" fetchpriority="high">
     </section>
     <div class="workspace-head">
-      <nav class="roles" aria-label="切换使用端">
+      <nav class="roles" aria-label="切换使用端" inert>
         <button type="button" id="view-organizer" aria-pressed="true">发布端</button>
         <button type="button" id="view-student" aria-pressed="false">同学端</button>
       </nav>
-      <p class="isolation">独立演练 · 操作保存在当前浏览器</p>
+      <p class="isolation" id="practice-status" role="status">正在准备演练…</p>
     </div>
     <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
-    <div class="board">
+    <div class="board" inert>
       <section class="surface working" id="organizer-panel" aria-labelledby="organizer-heading">
         <div class="panel-head"><h2 id="organizer-heading">发布与现场管理</h2></div>
         <div id="before-publish">
@@ -145,7 +146,7 @@
     </div>
     <footer class="foot">
       <p id="storage-note">样例使用虚构场次。操作与正式活动数据独立。</p>
-      <button type="button" class="button plain" id="show-reset">重置演练</button>
+      <button type="button" class="button plain" id="show-reset" disabled>重置演练</button>
     </footer>
   </main>
   <dialog id="reset-dialog" aria-labelledby="reset-title">
