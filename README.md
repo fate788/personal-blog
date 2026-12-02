@@ -1,11 +1,12 @@
 # 李子衡的个人博客
 
-[访问作品博客](https://fate788.github.io/personal-blog/) · [在线体验需求审查工作台](https://fate788.github.io/personal-blog/demos/review/)
+[访问作品博客](https://fate788.github.io/personal-blog/) · [五分钟作品演示](https://fate788.github.io/personal-blog/tour/index.html)
 
 你好，我是李子衡，一名计算机专业学生。这里收录了我的开发作品和技术文章。每个项目都有截图、可操作的样例，以及对应的实现代码。[我的 GitHub 主页](https://github.com/fate788)
 
 | 作品 | 可以体验的内容 | 独立源码仓库 |
 | --- | --- | --- |
+| 共享车辆调度回放 | [对照早晚高峰](https://fate788.github.io/personal-blog/demos/bikereplay/index.html?v=1.0)，在地图上查缺车、满桩、调度里程与库存 | [bike-rebalance-replay](https://github.com/fate788/bike-rebalance-replay) |
 | 设备点检与维修工单 | [录入点检和处理超限复验](https://fate788.github.io/personal-blog/demos/maintenance/index.html?v=1.0)，核对一次返修和同一工单的两次复测 | [equipment-maintenance](https://github.com/fate788/equipment-maintenance) |
 | 冷链运输追溯台 | [回放车厢温度和运输节点](https://fate788.github.io/personal-blog/demos/coldchain/index.html?v=1.0)，核对连续超温与传感器断报，并保存交接 | [coldchain-trace](https://github.com/fate788/coldchain-trace) |
 | 日志隐私抽检台 | [对照基线和候选规则](https://fate788.github.io/personal-blog/demos/logprivacy/index.html?v=1.0)，逐字段复核漏遮、误遮和导出状态 | [log-privacy-review](https://github.com/fate788/log-privacy-review) |
@@ -28,7 +29,7 @@
 | 企业临时权限工作台 | [体验报表申请与到期回收](https://fate788.github.io/personal-blog/demos/access/)，核对审批前、授权中和到期后的访问结果 | [temporary-access](https://github.com/fate788/temporary-access) |
 | 需求审查工作台 | 从需求原句跟踪问题复核、验收条件与交付依据 | [requirements-review-workbench](https://github.com/fate788/requirements-review-workbench) |
 | 手册检索室 | [打开支持工作台](https://fate788.github.io/personal-blog/demos/manual/)，一键试查带出处的答复，也可导入自己的手册，发布修订并用条款结案 | [manual-search](https://github.com/fate788/manual-search) |
-| 校园场务 | 从学生报名到现场签到，查看签到时段对结果的影响 | [campus-events](https://github.com/fate788/campus-events) |
+| 校园场务 | [免登录体验发布、报名与签到](https://fate788.github.io/personal-blog/demos/campus-quick/index.html)，在两端核对同一条到场记录 | [campus-events](https://github.com/fate788/campus-events) |
 | 双账核对工作台 | 核对两份样例账单，查看原始行并填写复核意见 | [ledger-reconciliation](https://github.com/fate788/ledger-reconciliation) |
 | 故障响应工作台 | 跟随一次任务积压演练，回看告警和恢复记录 | [incident-response](https://github.com/fate788/incident-response) |
 | 门诊候补与改约工作台 | 释放虚构号源，观察到期递补，再为停诊场次的预约安排新时段 | [clinic-scheduling](https://github.com/fate788/clinic-scheduling) |

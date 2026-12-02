@@ -21,7 +21,18 @@ industryNames.gaming = "游戏与互动娱乐";
 industryNames.lifestyle = "生活与家庭";
 industryNames.productivity = "文档与生产力";
 industryNames.manufacturing = "智能制造";
+industryNames.mobility = "城市出行";
 const projects = {
+  bikereplay:{
+    name:"共享车辆调度回放",version:"v1.0",sector:["mobility"],roles:["optimization","data","web"],stack:"JavaScript / 离散事件模拟 / Canvas",
+    run:"bikereplay-run.zip",mainURL:"demos/bikereplay/index.html?v=1.0",extras:[],
+    pitch:"在同一组通勤需求下，对照不调度和候选调度。点站点就能查缺车、满桩、调度里程和车辆去向。",
+    evidence:"早高峰示例在 12 公里预算下缺车 108→76 次，满桩受阻 58→73 次。逐分钟核对车辆守恒。",
+    features:[["回放同一组通勤需求","切换早晚高峰、拖到任意分钟。两方案使用同一批合成借车需求。"],["核对站点得失","地图直接选站，查看可借车辆、缺车、满桩和调度记录。"],["比较里程预算","约束调度车里程和载量，并逐帧核对站内、在途、车载库存。"]],
+    proof:{optimization:"基于库存、已发生在途和分时方向选择取送站，考虑装载上限和往返路程。",data:"固定种子生成需求，逐帧核对车辆守恒和站点容量，保留缺车与满桩指标。",web:"交互地图、选择站点和时间轴会同步显示同一场景的对照数据。"},
+    note:"调车减少了缺车，为什么也可能让还车更难？",teaser:"把两种方案的借车失败、满桩事件和调度车路程放在同一批通勤需求里看。",
+    parts:[["控制同一批需求","让不调度和候选调度共用固定种子、同一车队和站点容量。"],["两项指标一起看","早高峰缺车由 108 降至 76 次，同时满桩受阻由 58 增至 73 次。"],["逐分钟核对车辆","每一辆车都记在站内、骑行在途或调度车上，过一站时要保持总数。"]]
+  },
   maintenance:{
     name:"设备点检与维修工单",version:"v1.0",sector:["manufacturing"],roles:["backend","web","qa"],stack:"Node.js / SQLite / JavaScript",
     run:"maintenance-run.zip",mainURL:"demos/maintenance/index.html?v=1.0",extras:[],
@@ -364,7 +375,7 @@ const projects = {
     stack:"Java 17 / Spring Boot / JDBC", run:"campus-run.zip",
     pitch:"组织者发布活动，学生用手机报名、扫码签到，双方可核对到场名单。",
     evidence:"24 个测试账号同时争 8 席，最终确认 8 席。",
-    mainURL:"http://127.0.0.1:8772/?rev=0.12#event/1", extras:[["活动发布端","http://127.0.0.1:8768/organizer.html?rev=0.12#organizer/new"],["同实例学生端","http://127.0.0.1:8768/?rev=0.12#events"]],
+    mainURL:"demos/campus-quick/index.html?v=1.0", extras:[["活动发布端","http://127.0.0.1:8768/organizer.html?rev=0.12#organizer/new"],["同实例学生端","http://127.0.0.1:8768/?rev=0.12#events"]],
     features:[["双端发布与报名","组织者设置容量、活动时长及签到时段。学生登录报名，取消后名额可再次使用。"],["现场签到与核对","组织者生成现场二维码和签到码，学生提交后更新到场状态，名单可导出。"]],
     proof:{backend:"活动行加锁后，在同一事务内检查容量并写入报名。相同账号 12 次并发报名最终只占一席。",web:"同学端适配手机，发布端提供草稿、可选模板与首次使用指引。",qa:"同一套 14 项 HTTP 集成测试分别在 H2 和 MySQL 验证，可作为业务回归实践。"},
     note:"最后一个报名名额，应该由谁决定？", teaser:"从数据库事务解释，为什么两个同时到达的请求不会占走同一席。",

@@ -2,6 +2,14 @@
   "use strict";
 
   const cases = {
+    bikereplay: {
+      category:"城市出行 · 调度算法",audience:"共享单车运营、数据分析与前端研发人员",
+      summary:"给两种方案相同的通勤需求。选站点、拖动时间轴，核对缺车、满桩、调度里程和车辆去向。",
+      images:["早高峰地图 · 同一批需求对照","站点回放 · 缺车与满桩记录"],
+      process:[["选早晚高峰","同一班次共用一批合成借车需求和起始车辆。"],["停在缺车的那一分钟","地图点站点，比较两种方案下的库存和还车事件。"],["再看多跑了多少路","改变里程预算。查车队取送记录，并验证全网的车辆数守恒。"]],
+      testTitle:"12 公里预算下的早高峰",result:"108 → 76",unit:"次",resultLabel:"缺车失败次数",
+      resultText:"281 次合成请求。调度行驶约 11.75 公里，缺车减少 32 次，满桩还车受阻由 58 增至 73 次。"
+    },
     maintenance: {
       category:"智能制造 · 设备维护",audience:"车间点检、设备维修和复验人员",
       summary:"设备读数异常直接生成维修工单。交班时能从同一张单回查初检、维修经过和复验读数。",
@@ -332,6 +340,7 @@
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
     if (id === "clippings") links.push([source(id)+"#file=docs%2Fverified-browser.json", "查看浏览器测试记录", "真实选区、持久化和 Markdown"]);
     if (id === "maintenance") links.push([source(id)+"#file=docs%2Fverified-workflow.json", "查看场景验证", "异常转单、复验退回及重启恢复"]);
+    if (id === "bikereplay") links.push([source(id)+"#file=docs%2Fverified-replay.json", "查看回放验收", "同一组需求、双场景和车辆守恒"]);
     if (id === "organizer") links.push([source(id)+"#file=docs%2Fverified-organizer.json", "查看 Windows 验收记录", "真实路径、冲突、撤销与恢复"]);
     if (id === "refund") links.push([source(id)+"#file=docs%2Fverified-refund.json", "查看退款验收记录", "并发限额、去重与资金核对"]);
     if (id === "ridge") links.push([source(id)+"#file=docs%2Fverified-race.json", "查看联机验证记录", "真实双连接与重连"]);
@@ -354,6 +363,8 @@
   }
 
   function productAction(id, p) {
+    if (id === "bikereplay") return `<a class="pd-product" href="${p.mainURL}">打开调度回放<span aria-hidden="true">↗</span></a>`;
+    if (id === "campus") return `<a class="pd-product" href="${p.mainURL}">打开免登录体验<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/campus-run.zip" download>下载完整双端<span aria-hidden="true">↓</span></a>`;
     if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip?v=1.1" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
     if (id === "maintenance") return `<a class="pd-product" href="${p.mainURL}">打开设备维护台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/maintenance-run.zip" download>下载本机运行包<span aria-hidden="true">↓</span></a>`;
     if (id === "organizer") return `<a class="pd-product" href="downloads/organizer-run.zip" download>下载 Windows 版<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页示例<span aria-hidden="true">↗</span></a>`;
@@ -381,9 +392,7 @@
     if (id === "inventory") return `<a class="pd-product" href="${p.mainURL}">打开盘点工作台<span aria-hidden="true">↗</span></a>`;
     if (id === "searchlab") return `<a class="pd-product" href="${p.mainURL}">试搜商品<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.evaluationURL}">打开评测台<span aria-hidden="true">↗</span></a>`;
     if (!localPreview) return "";
-    const url = id === "campus" ? p.extras.find(([label]) => label === "同实例学生端")[1] : p.mainURL;
-    const label = id === "campus" ? "打开学生端" : id === "manual" ? "打开检索室" : "打开工作台";
-    return `<a class="pd-product" href="${url}">${label}<span aria-hidden="true">↗</span></a>`;
+    return `<a class="pd-product" href="${p.mainURL}">打开工作台<span aria-hidden="true">↗</span></a>`;
   }
 
   window.renderProjectDetail = function (id, p, view) {
@@ -400,7 +409,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings","maintenance"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings","maintenance","bikereplay","campus"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>

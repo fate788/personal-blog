@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171e23">
+  <meta name="description" content="五分钟体验李子衡的三件作品。校园场务、设备点检与维修、发布与回滚。">
+  <title>五分钟作品演示 · 李子衡</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script defer src="review.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="../index.html" class="signature"><span aria-hidden="true"></span><b>李子衡</b><small>个人博客</small></a>
+    <nav aria-label="博客入口"><a href="../index.html#projects">全部作品</a><a href="https://github.com/fate788">GitHub ↗</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <header class="hero">
+      <div><h1>五分钟作品演示</h1><p>从活动现场到车间，再到一次服务发布。每件作品都能打开亲手操作，也能查到结果和实现。</p></div>
+      <a class="button primary" href="#campus">开始演示 <span aria-hidden="true">↓</span></a>
+    </header>
+    <nav class="agenda" aria-label="五分钟演示时间线">
+      <a href="#campus"><span>00:20–01:40</span><b>校园报名与签到</b><small>限额、数字码与到场记录</small></a>
+      <a href="#maintenance"><span>01:40–03:10</span><b>设备异常与维修复验</b><small>原始读数、退回与关闭</small></a>
+      <a href="#release"><span>03:10–04:40</span><b>发布失败与自动回滚</b><small>报价、版本及恢复证据</small></a>
+    </nav>
+    <div class="cases">
+      <article id="campus" class="case" aria-labelledby="campus-title">
+        <div class="story"><p class="time">00:20–01:40</p><h2 id="campus-title">校园场务</h2><p>组织者发布活动，同学报名后凭现场码签到。发布端可以看到同一条到场记录。</p>
+          <ol><li>在发布端发布示例活动。</li><li>切换到同学端报名，再回发布端生成六位签到码。</li><li>回同学端先输错码，确认被拒绝。再输正确码，确认只产生一条签到。</li></ol>
+          <div class="actions"><a class="button primary" href="../demos/campus-quick/index.html" target="_blank" rel="noopener">打开免登录体验 ↗</a><a href="../source/campus/index.html">阅读完整项目源码</a></div>
+        </div>
+        <figure><img src="../images/campus-quick-main.webp" width="1120" height="660" alt="校园场务免登录体验的发布与现场管理界面"><figcaption>免登录体验 · 发布端与同学端共用演练名单</figcaption></figure>
+      </article>
+      <article id="maintenance" class="case" aria-labelledby="maintenance-title">
+        <div class="story"><p class="time">01:40–03:10</p><h2 id="maintenance-title">设备点检与维修工单</h2><p>超限生成工单，复验没通过就退回同一张单。车间交班时可以追到每次读数。</p>
+          <ol><li>选择螺杆空压机，填入 <b>93°C</b>，打开关联工单。</li><li>切为维修员，接单并提交一条维修记录。切为复验员，记录 <b>91°C</b> 和原因，退回维修。</li><li>再提交一次维修，复验员记录 <b>78°C</b> 后关闭。核对工单保留两次复测。</li></ol>
+          <div class="actions"><a class="button primary" href="../demos/maintenance/index.html?v=1.0" target="_blank" rel="noopener">打开设备维护台 ↗</a><a href="../source/maintenance/index.html#file=docs%2Fverified-workflow.json">查看验收记录</a></div>
+        </div>
+        <figure><img src="../images/maintenance-detail.webp?v=v1.0" width="1200" height="832" alt="工单详情中查看维修历史和两次复验读数" loading="lazy"><figcaption>空压机工单 · 复验退回、再维修、通过关闭</figcaption></figure>
+      </article>
+      <article id="release" class="case" aria-labelledby="release-title">
+        <div class="story"><p class="time">03:10–04:40</p><h2 id="release-title">发布与回滚演练台</h2><p>候选版就绪后接管报价。业务校验失败，系统切回上一版并重新查报价。</p>
+          <ol><li>打开「发布后异常」场景，点击「发布候选」。</li><li>在记录里找到切流后的 <b>HTTP 503</b> 和自动回退。</li><li>点击「请求报价」，核对恢复后 <b>HTTP 200</b>、旧版本和 <b>3,750 分</b>。</li></ol>
+          <div class="actions"><a class="button primary" href="../demos/releaseops/index.html?v=1.0&amp;scenario=regression" target="_blank" rel="noopener">打开发布后异常场景 ↗</a><a href="../source/releaseops/index.html#file=docs%2Fverified-docker.json">查看本机容器验收</a></div>
+        </div>
+        <figure><img src="../images/releaseops-detail.webp?v=v1.0" width="1200" height="700" alt="发布失败后回滚与报价复验记录" loading="lazy"><figcaption>切流、回滚及恢复校验 · 可查版本与金额</figcaption></figure>
+      </article>
+    </div>
+    <section class="review" id="review" aria-labelledby="review-title">
+      <header><p class="time">04:40–05:00</p><h2 id="review-title">复跑记录</h2><p>亲手完成后再勾选。勾选和笔记只保存在当前浏览器。</p></header>
+      <div class="review-body">
+        <div class="checks">
+          <label><input type="checkbox" data-review="campus">错码被拒绝，正确码只签到一次</label>
+          <label><input type="checkbox" data-review="maintenance">91°C 复验退回，78°C 复验关闭</label>
+          <label><input type="checkbox" data-review="release">发布后从 503 恢复到 200</label>
+          <p id="review-count" class="review-count" role="status">已复跑 0 / 3</p>
+        </div>
+        <label class="notes">我的复跑笔记<textarea id="review-note" rows="4" maxlength="1500" placeholder="记录日期、核对结果或遇到的问题"></textarea><small id="review-storage"></small></label>
+      </div>
+    </section>
+    <details class="launch" id="local">
+      <summary>更多完整项目与本机运行包</summary>
+      <div class="launch-list">
+        <section><h3>校园场务</h3><p>发布端、同学端、二维码签到。Java 17，解压后双击 start-review.cmd。</p><a href="../index.html#project/campus">作品和截图</a><a href="../downloads/campus-run.zip" download>运行包 ↓</a><a href="https://github.com/fate788/campus-events#体验发布与签到">启动说明</a></section>
+        <section><h3>门诊候补与改约</h3><p>合成门诊号源演练。Python 3.10 或以上，双击 start-clinic.cmd。</p><a href="../index.html#project/clinic?view=sample">打开样例</a><a href="../downloads/clinic-run.zip" download>运行包 ↓</a><a href="https://github.com/fate788/clinic-scheduling#本地运行">启动说明</a></section>
+        <section><h3>双账核对工作台</h3><p>导入双方账单并复核差额。Python 3.10 或以上，双击 start-review.cmd。</p><a href="../index.html#project/ledger?view=sample">打开样例</a><a href="../downloads/ledger-run.zip" download>运行包 ↓</a><a href="https://github.com/fate788/ledger-reconciliation#readme">启动说明</a></section>
+        <section><h3>故障响应工作台</h3><p>导览积压、告警和恢复过程。Python 3.10 或以上，双击 start-incident.cmd。</p><a href="../index.html#project/incident?view=sample">打开样例</a><a href="../downloads/incident-run.zip" download>运行包 ↓</a><a href="https://github.com/fate788/incident-response#readme">启动说明</a></section>
+      </div>
+    </details>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="../index.html">李子衡的个人博客</a><a href="../index.html#projects">浏览全部作品 →</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="免登录体验校园活动发布、报名、短时签到和名单核对。">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>校园场务 · 免登录体验</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳到工作台</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a href="../../index.html#projects" class="brand"><span class="brand-mark" aria-hidden="true"></span>李子衡的作品集</a>
+      <a href="../../index.html#project/campus" class="text-link">校园场务作品页 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame" id="workspace">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="edition">免登录体验 · 校园活动</p>
+        <h1 id="title">校园场务</h1>
+        <p class="lede">从发布活动到现场签到，核对同一份到场名单。</p>
+        <dl class="hero-clock">
+          <div><dt>当前演练时间</dt><dd><time id="demo-clock">19:00:00</time></dd></div>
+          <div><dt>签到时段状态</dt><dd id="window-state">等待发布</dd></div>
+        </dl>
+      </div>
+      <img src="venue.webp" alt="" width="1440" height="960" fetchpriority="high">
+    </section>
+    <div class="workspace-head">
+      <nav class="roles" aria-label="切换使用端">
+        <button type="button" id="view-organizer" aria-pressed="true">发布端</button>
+        <button type="button" id="view-student" aria-pressed="false">同学端</button>
+      </nav>
+      <p class="isolation">独立演练 · 操作保存在当前浏览器</p>
+    </div>
+    <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
+    <div class="board">
+      <section class="surface working" id="organizer-panel" aria-labelledby="organizer-heading">
+        <div class="panel-head"><h2 id="organizer-heading">发布与现场管理</h2></div>
+        <div id="before-publish">
+          <section class="sample" aria-labelledby="sample-heading">
+            <div><h3 id="sample-heading">校园开发者分享会</h3><p>19:00 开始 · 学生活动中心 204 · 2 个名额</p></div>
+            <button type="button" class="button primary" id="publish-sample">发布样例活动 <span aria-hidden="true">↗</span></button>
+          </section>
+          <details class="custom">
+            <summary>自己创建活动</summary>
+            <form id="create-event">
+              <label>活动名称<input name="title" maxlength="48" required autocomplete="off" placeholder="例如 摄影社交流会"></label>
+              <label>活动地点<input name="venue" maxlength="60" required autocomplete="off" placeholder="例如 学生活动中心 204"></label>
+              <div class="form-row">
+                <label>开始时间<input name="start" type="time" value="19:00" required></label>
+                <label>报名上限 <small>最多 4 人</small><input name="capacity" type="number" min="1" max="4" value="2" required></label>
+              </div>
+              <div class="form-row schedule">
+                <label>活动时长（分钟）<input name="duration" type="number" min="1" max="240" value="60" required></label>
+                <label>提前开放（分钟）<input name="before" type="number" min="0" max="120" value="15" required></label>
+                <label>开始后截止（分钟）<input name="after" type="number" min="1" max="240" value="30" required></label>
+              </div>
+              <div class="actions"><button type="submit" class="button primary" id="publish-custom">发布活动</button></div>
+            </form>
+          </details>
+        </div>
+        <div class="organizer-active" id="organizer-active" hidden>
+          <div class="live-heading">
+            <div><h3 id="published-title"></h3><p id="published-meta"></p></div>
+            <button type="button" class="button subtle switch-view" id="organizer-to-student">到同学端报名 <span aria-hidden="true">↗</span></button>
+          </div>
+          <section class="code-board" aria-labelledby="sign-management">
+            <div>
+              <p class="area-label" id="sign-management">现场签到码</p>
+              <code id="live-code" aria-label="当前签到码">— — — — — —</code>
+              <p id="code-status"></p>
+            </div>
+            <div class="code-actions">
+              <button type="button" class="button primary" id="generate-code">生成签到码</button>
+              <button type="button" class="button subtle" id="copy-code" hidden>复制</button>
+              <button type="button" class="button plain" id="close-code" hidden>关闭签到码</button>
+            </div>
+          </section>
+          <div class="clock-control">
+            <p>用快进复现超时，演练时钟也随现实时间走动。</p>
+            <div class="actions">
+              <button type="button" class="button subtle" id="advance-two">快进 2 分钟</button>
+              <button type="button" class="button subtle" id="advance-window">快进到签到开放</button>
+              <button type="button" class="button subtle" id="advance-cutoff">快进到签到截止</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="surface working" id="student-panel" aria-labelledby="student-heading" hidden>
+        <div class="panel-head"><h2 id="student-heading">报名与签到</h2></div>
+        <div class="student-content">
+          <div class="student-identity">
+            <p class="area-label" id="identity-label">选择演练身份</p>
+            <div class="identities" role="group" aria-labelledby="identity-label">
+              <button type="button" data-student="A" aria-pressed="true">同学 A</button><button type="button" data-student="B" aria-pressed="false">同学 B</button><button type="button" data-student="C" aria-pressed="false">同学 C</button><button type="button" data-student="D" aria-pressed="false">同学 D</button>
+            </div>
+          </div>
+          <div id="student-empty">
+            <p>活动发布后，就可以在这里报名。</p>
+            <button type="button" class="button subtle" id="student-start">到发布端创建活动 <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="student-event" hidden>
+            <h3 id="student-title"></h3>
+            <p class="body-muted" id="student-meta"></p>
+            <div class="signup">
+              <div><p class="area-label">我的报名状态</p><strong id="my-result">尚未报名</strong></div>
+              <div class="actions">
+                <button type="button" class="button primary" id="reserve">确认报名</button>
+                <button type="button" class="button subtle" id="cancel" hidden>取消报名</button>
+              </div>
+            </div>
+            <form id="check-in-form">
+              <label for="code-input">六位签到码 <small>由发布端提供</small></label>
+              <div class="code-input-row">
+                <input type="text" id="code-input" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+                <button type="submit" class="button primary" id="check-in">确认签到</button>
+              </div>
+              <p class="body-muted" id="check-in-help">签到时核对报名记录、时段和动态码。</p>
+            </form>
+          </div>
+        </div>
+      </section>
+      <aside class="surface summary" aria-labelledby="summary-heading">
+        <div class="panel-head"><h2 id="summary-heading">活动名单</h2></div>
+        <div class="summary-content">
+          <p class="body-muted" id="roster-empty">发布活动后查看报名和到场变化。</p>
+          <div id="roster" hidden>
+            <dl class="tallies">
+              <div><dt>剩余名额</dt><dd id="seats-left">0</dd></div>
+              <div><dt>已报名</dt><dd id="registered-count">0</dd></div>
+              <div><dt>已到场</dt><dd id="attended-count">0</dd></div>
+            </dl>
+            <ul id="roster-list" aria-label="报名与到场记录"></ul>
+            <p class="body-muted" id="registration-empty">还没有同学报名。</p>
+          </div>
+          <p class="roster-note">名单使用模拟身份，两个端都能核对。正式版的账号与扫码功能见作品页。</p>
+        </div>
+      </aside>
+    </div>
+    <footer class="foot">
+      <p id="storage-note">样例使用虚构场次。操作与正式活动数据独立。</p>
+      <button type="button" class="button plain" id="show-reset">重置演练</button>
+    </footer>
+  </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">重置这次演练？</h2>
+    <p>会清空当前浏览器里的示例活动、报名和签到。</p>
+    <form method="dialog" class="actions">
+      <button type="submit" class="button subtle" value="cancel" autofocus>保留记录</button>
+      <button type="submit" class="button primary" value="reset">确认重置</button>
+    </form>
+  </dialog>
+</body>
+</html>

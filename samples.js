@@ -42,6 +42,9 @@
   }
 
   function campus(root) {
+    const live = tag("a", "button primary", "发布、报名与签到 ↗");
+    live.href = projects.campus.mainURL;
+    root.append(live);
     title(root, "这个时刻能签到吗？", "合成场次在 19:00 开始，持续 60 分钟。假设学生已报名，组织者已开启现场签到，且学生使用有效签到码。");
     const timeline = tag("ol", "pbs-clock");
     [["18:45", "签到开放"], ["19:00", "活动开始"], ["19:30", "签到截止"], ["20:00", "活动结束"]].forEach(([time, label]) => {
@@ -564,7 +567,12 @@
     open.href = projects.maintenance.mainURL;
     root.append(tag("p", "pbs-intro", "选择已超时的螺杆空压机，填入 93 °C。转维修后再分别录入 91 °C 和 78 °C 两次复测。"), open);
   }
-  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings, maintenance };
+  function bikereplay(root) {
+    const open = tag("a", "button primary", "回放理工大学站 ↗");
+    open.href = projects.bikereplay.mainURL;
+    root.append(tag("p", "pbs-intro", "早高峰选择理工大学站。将时间拖到 07:40，切换不调度和候选调度，比较同一分钟有几辆车。"), open);
+  }
+  const samples = { campus, ledger, incident, clinic, manual, review, access, funnel, inventory, searchlab, apiregression, coldchain, logprivacy, roster, lineage, a11y, canary, routing, beacon, tideline, releaseops, inspection, fresh, meal, ridge, refund, organizer, clippings, maintenance, bikereplay };
   window.mountProjectSample = function (element, projectId) {
     if (!element) return;
     const root = tag("div", "pbs-sample");
