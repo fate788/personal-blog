@@ -13,7 +13,7 @@ const sampleLink=id=>caseLink(id)+"?view=sample";
 const noteLink=id=>"#note/"+id;
 const codePaths={manual:["engine.py",372],campus:["src/main/java/cn/campus/events/CampusEvents.java",183],ledger:["engine.py",133],incident:["monitor.py",117],clinic:["engine.py",244]};
 const deepCode=id=>source(id)+"#"+new URLSearchParams({file:codePaths[id][0],line:codePaths[id][1]});
-const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
+const runtime={manual:"在线版可直接使用，手册和问题保存在当前浏览器。本地版需要 Python 3.10 或以上，解压后运行 start-manual.cmd 或 python server.py，默认端口 8799。手册版本和问题记录保存在 SQLite，可接本地模型。",campus:"Java 17 或以上，解压后运行 start-review.cmd，默认端口 8768。",ledger:"网页在浏览器内处理 CSV，导入的自有账单和复核留在当前页面，结果可导出。本机版用 SQLite 保存历史批次和复核，需 Python 3.10 或以上，解压后运行 start-review.cmd，默认端口 8792。",incident:"Python 3.10 或以上，解压后运行 start-incident.cmd，默认端口 8793。隔离演练可独立使用。",clinic:"解压后在项目目录运行 python server.py，默认端口 8796。排班和预约使用合成演示数据。"};
 const captions={
   bikereplay:["核对限制、确认预算并导出一份包含取送站点和时间的交接单。","点选站点，按分钟检查骑行、出车和库存。"],
   maintenance:["当班任务、设备位置和读数范围。选择螺杆空压机即可录入现场温度。","同一工单保留初检异常、两次维修和独立复验记录。"],
@@ -182,7 +182,7 @@ function note(id,p){
   const record=id==="incident"?'<div class="article-probe">'+document.getElementById("incident-record").innerHTML+'</div>':"";
   host.innerHTML=crumbs(p.name,"我的文章","#notes")+'<article class="article"><header><div class="eyebrow">'+p.name+'　/　'+p.version+'</div><h1>'+p.note+'</h1><p class="intro">'+p.teaser+'</p><div class="article-byline">李子衡 <span>·</span> '+p.stack+'</div></header>'+
     p.parts.map(([title,body],i)=>'<section><h2>'+title+'</h2><p>'+body+'</p></section>'+(i===0?record:'')+(i===1?screenshot:'')).join("")+
-    '<div class="linkrow">'+button(deepCode(id),"阅读这段实现",true)+button(sampleLink(id),"打开交互样例")+button(caseLink(id),"查看项目")+'</div></article>';
+    '<div class="linkrow">'+button(deepCode(id),"阅读这段实现",true)+(id==="ledger"?button(p.mainURL,"在线核对账单"):button(sampleLink(id),"打开交互样例"))+button(caseLink(id),"查看项目")+'</div></article>';
 }
 function skills(){
   host.innerHTML=crumbs("能力索引")+'<header class="pagehead"><h1>能力索引</h1><p>按技术方向查看相关作品、实现细节和验证记录。</p></header>'+

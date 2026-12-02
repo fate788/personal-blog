@@ -261,12 +261,12 @@
     ledger: {
       category: "交易数据核对",
       audience: "核对收退款的运营与财务人员",
-      summary: "把订单账和渠道账放在一起核对。发现差额时，可以回到原始行查明金额，再留下复核意见。",
-      images: ["批次核对", "原始行与复核"],
+      summary: "用两份账单找出金额差异、缺单或重复记录。核对原始行后，留下复核结论并导出报告。",
+      images: ["核对结果", "原始行与复核"],
       process: [
-        ["导入两份账单", "提交系统账与渠道账 CSV，按业务单号和收退款类型配对，逐笔核对金额。"],
-        ["追查差异来源", "按差异类型筛选，打开一笔业务，同时查看两份文件的行号、原始金额和差值。"],
-        ["留下复核结论", "标记处理结果，填写复核人和原因。后续更正会追加记录，相同文件重导可找回原批次。"]
+        ["加载样例或导入账单", "选择系统订单与渠道账单 CSV，按业务单号和收退款类型配对，逐笔核对金额。"],
+        ["追查差异来源", "按差异类型筛选，打开一笔业务并核对两份文件的行号和原始金额。"],
+        ["留下结论并导出", "填写复核人、原因和处理结论。导出 CSV 后，接手人可以按业务单号和原始行号继续核查。"]
       ],
       testTitle: "这 10 元差异从哪里来？",
       result: "10", unit: "元", resultLabel: "样例单号 000127 的差额",
@@ -335,6 +335,7 @@
     if (id === "manual") links.push([p.mainURL, "下载离线工作台 HTML", "浏览器直接打开", "手册检索室.html"]);
     if (id === "access") links.push([p.mainURL, "下载离线演练 HTML", "浏览器直接打开", "企业临时权限工作台.html"]);
     if (id === "funnel") links.push([p.mainURL, "下载离线演练 HTML", "浏览器直接打开", "产品转化分析台.html"]);
+    if (id === "ledger") links.push([source(id)+"#file=docs%2Fverified-browser.json", "查看浏览器验收记录", "原始账单、复核与导出"], [source(id)+"#file=test_browser_engine.py", "查看两端一致性测试", "网页与 Python 使用同一批账单"]);
     if (id === "releaseops") links.push([source(id)+"#file=docs%2Fverified-docker.json", "查看容器验收记录", "真实 HTTP 结果与回退用时"]);
     if (id === "inspection") links.push(["demos/inspection/index.html?v=1.0&scenario=conflict", "直接体验版本冲突", "浏览器演练"]);
     if (id === "inspection") links.push([source(id)+"#file=docs%2Fverified-emulator.json", "查看 Android 验收记录", "双端同步与 APK 校验值"]);
@@ -366,6 +367,7 @@
   function productAction(id, p) {
     if (id === "bikereplay") return `<a class="pd-product" href="${p.aiURL}">试算并生成交接单<span aria-hidden="true">↗</span></a><a class="pd-cta" href="${p.mainURL}">查看回放地图<span aria-hidden="true">↗</span></a>`;
     if (id === "campus") return `<a class="pd-product" href="${p.mainURL}">打开免登录体验<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/campus-run.zip" download>下载完整双端<span aria-hidden="true">↓</span></a>`;
+    if (id === "ledger") return `<a class="pd-product" href="${p.mainURL}">在线核对账单<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/${p.run}" download>下载本机版<span aria-hidden="true">↓</span></a>`;
     if (id === "clippings") return `<a class="pd-product" href="${p.mainURL}">打开网页试用<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/clippings-run.zip?v=1.1" download>下载扩展 ZIP<span aria-hidden="true">↓</span></a>`;
     if (id === "maintenance") return `<a class="pd-product" href="${p.mainURL}">打开设备维护台<span aria-hidden="true">↗</span></a><a class="pd-cta" href="downloads/maintenance-run.zip" download>下载本机运行包<span aria-hidden="true">↓</span></a>`;
     if (id === "organizer") return `<a class="pd-product" href="downloads/organizer-run.zip" download>下载 Windows 版<span aria-hidden="true">↓</span></a><a class="pd-cta" href="${p.mainURL}">网页示例<span aria-hidden="true">↗</span></a>`;
@@ -410,7 +412,7 @@
             ${id==="funnel"?'<div><dt>接入项目</dt><dd><a href="#project/campus">校园场务</a></dd></div>':""}
             ${id==="campus"?'<div><dt>报名分析</dt><dd><a href="#project/funnel">产品转化分析台</a></dd></div>':""}
           </dl>
-          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings","maintenance","bikereplay","campus"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
+          <div class="pd-actions">${productAction(id, p)}${p.arcade||["access","funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","beacon","tideline","releaseops","inspection","fresh","meal","ridge","refund","organizer","clippings","maintenance","bikereplay","campus","ledger"].includes(id)?"":`<a class="pd-cta" href="${sampleLink(id)}">体验交互样例<span aria-hidden="true">↓</span></a>`}<a class="pd-read" href="${source(id)}">在线读源码<span aria-hidden="true">↗</span></a></div>
         </header>
         ${galleryMarkup(id, record)}
       </div>
@@ -420,7 +422,7 @@
       <div class="pd-explore">
         <section class="pd-sample" id="sample" aria-labelledby="pd-sample-heading"><h2 id="pd-sample-heading">交互样例</h2><div id="sample-slot"></div>${serviceLinks(p)}</section>
         <aside class="pd-evidence" aria-labelledby="pd-evidence-title">
-          <p class="pd-label">${p.arcade||["beacon","tideline"].includes(id)?"游戏验证":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
+          <p class="pd-label">${p.arcade||["beacon","tideline"].includes(id)?"游戏验证":["funnel","inventory","searchlab","apiregression","coldchain","logprivacy","roster","lineage","a11y","canary","routing","ledger"].includes(id)?"合成样例":"本机验证记录"}</p><h2 id="pd-evidence-title">${record.testTitle}</h2>
           <div class="pd-measure"><strong>${record.result}</strong><span>${record.unit}</span></div>
           <p class="pd-measure-label">${record.resultLabel}</p><p class="pd-evidence-text">${record.resultText}</p>
         </aside>

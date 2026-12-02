@@ -35,7 +35,7 @@
 | 需求审查工作台 | 从需求原句跟踪问题复核、验收条件与交付依据 | [requirements-review-workbench](https://github.com/fate788/requirements-review-workbench) |
 | 手册检索室 | [打开支持工作台](https://fate788.github.io/personal-blog/demos/manual/)，一键试查带出处的答复，也可导入自己的手册，发布修订并用条款结案 | [manual-search](https://github.com/fate788/manual-search) |
 | 校园场务 | [免登录体验发布、报名与签到](https://fate788.github.io/personal-blog/demos/campus-quick/index.html)，在两端核对同一条到场记录 | [campus-events](https://github.com/fate788/campus-events) |
-| 双账核对工作台 | [核对两份样例账单](https://fate788.github.io/personal-blog/index.html#project/ledger?view=sample)，查看原始行并填写复核意见 | [ledger-reconciliation](https://github.com/fate788/ledger-reconciliation) |
+| 双账核对工作台 | [导入账单并复核](https://fate788.github.io/personal-blog/demos/ledger/index.html?v=0.3)，一键跑样例或导入本机 CSV，查原始行并导出报告 | [ledger-reconciliation](https://github.com/fate788/ledger-reconciliation) |
 | 故障响应工作台 | [跟随一次任务积压演练](https://fate788.github.io/personal-blog/index.html#project/incident?view=sample)，回看告警和恢复记录 | [incident-response](https://github.com/fate788/incident-response) |
 | 门诊候补与改约工作台 | [体验虚构号源候补](https://fate788.github.io/personal-blog/index.html#project/clinic?view=sample)，观察到期递补和停诊改约 | [clinic-scheduling](https://github.com/fate788/clinic-scheduling) |
 
