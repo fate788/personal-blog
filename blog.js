@@ -136,7 +136,7 @@ function options(labels,used){
   return Object.entries(labels).filter(([key])=>used.has(key)).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join("");
 }
 function personalHome(){
-  const articles=entries.map(([id,p])=>'<li><a href="'+noteLink(id)+'"><span>'+p.name+'</span><strong>'+p.note+'</strong><i aria-hidden="true">↗</i></a></li>').join("");
+  const articles=entries.slice(0,4).map(([id,p])=>'<li><a href="'+noteLink(id)+'"><span>'+p.name+'</span><strong>'+p.note+'</strong><i aria-hidden="true">↗</i></a></li>').join("");
   host.innerHTML='<div class="personal-intro"><header class="personal-bio"><h1>李子衡的个人博客</h1>'+
     '<p>你好，我是李子衡，一名计算机专业学生。这里收录了我的开发作品和技术文章。</p>'+
     '<div class="bio-actions">'+button("tour/index.html","五分钟作品演示",true)+textLink("#projects","查看我的作品")+'</div></header>'+
